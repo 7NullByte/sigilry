@@ -55,7 +55,6 @@ function update() {
   $("preview").src = link(params()); $("code").value = snippet(link(params()));
   for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "sigil"));
   $("add").disabled = !catalog.presets[inputs.preset.value]; $("add").title = "Pick a ready-made badge first"; drawStack();
-  history.replaceState(null, "", "#" + params());
 }
 function drawStack() {
   $("stackbox").hidden = !picked.length;
@@ -154,6 +153,7 @@ fetch("/api/badge?list=1").then(r => r.json()).then(c => {
   else { inputs.preset.value = "python"; inputs.style.value = "sigil"; }
   for (const id of ["python","rust","java","typescript","css","sql","swift","ruby","haskell","bash","elm","docker"])
     $("parade").append(picture(`preset=${id}&style=icon-pixel&anim=float&speed=${(.5 + Math.random() / 2).toFixed(2)}`, ""));
+  history.replaceState(null, "", location.pathname); // keep the address clean
   update(); filter(); picks();
 }).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });
 const copy = (id, text) => { const b = $(id), old = b.textContent; navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1500); }, () => { $("code").value = text; $("code").select(); }); };
@@ -181,7 +181,7 @@ $("png").onclick = async () => {
 };
 $("format").onchange = update;
 $("target").oninput = update;
-$("share").onclick = () => copy("share", location.href);
+$("share").onclick = () => copy("share", `${location.origin}/#${params()}`);
 for (const b of document.querySelectorAll("[data-mat]")) b.onclick = () => {
   $("mat").className = b.dataset.mat;
   for (const o of document.querySelectorAll("[data-mat]")) o.setAttribute("aria-pressed", o === b);
@@ -195,3 +195,5 @@ $("add").onclick = () => { const id = inputs.preset.value; if (catalog.presets[i
 $("clear").onclick = () => { picked = []; update(); };
 $("random").onclick = () => { const any = a => a[Math.floor(Math.random() * a.length)]; choose(any(Object.keys(catalog.presets))); inputs.style.value = any(catalog.styles); inputs.anim.value = any(catalog.animations); update(); };
 $("reset").onclick = () => { clearFields(); update(); };
+// menu links scroll without adding #section to the address
+for (const a of document.querySelectorAll('a[href^="#"]')) a.onclick = e => { e.preventDefault(); $(a.hash.slice(1)).scrollIntoView(); };
