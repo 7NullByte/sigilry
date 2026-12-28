@@ -1,5 +1,8 @@
 """Presets, icons and palettes. Add a line here to add a badge."""
 
+import json
+from pathlib import Path
+
 # category: (left label, "id=Text=color=icon" entries)
 _PRESETS = {
     "languages": ("language", "python=Python=3776ab=code javascript=JavaScript=b89b00=code typescript=TypeScript=3178c6=code rust=Rust=b7410e=code go=Go=00add8=code java=Java=c1621a=coffee kotlin=Kotlin=7f52ff=code swift=Swift=f05138=bolt c=C=5c6bc0=code cpp=C++=00599c=code csharp=C#=239120=code php=PHP=777bb4=code ruby=Ruby=cc342d=heart lua=Lua=000080=moon dart=Dart=0175c2=code elixir=Elixir=6e4a7e=fire haskell=Haskell=5d4f85=code shell=Shell=3b7a3b=code html=HTML=e34f26=code css=CSS=1572b6=code"),
@@ -230,6 +233,16 @@ for label, icon, entries in (("tested with", "check", "pytest=Pytest=0a9edc jest
 
 THEMES.update({"lava": ("2b0a0a", "e5383b"), "ice": ("0b2545", "277da1"), "gold": ("2b2100", "b08800"),
                "grape": ("240046", "9d4edd"), "slate": ("22262e", "56616f"), "matrix": ("001400", "0a7d28")})
+
+for key, text, value in (("oracle", "Oracle", "c74634"), ("ovh", "OVH", "123f6d"), ("adobecc", "Adobe CC", "da1f26"),
+                         ("photoshop", "Photoshop", "001e36"), ("illustrator", "Illustrator", "330000"), ("indesign", "InDesign", "49021f")):
+    PRESETS[key] = {"category": "tools" if key in ("oracle", "ovh") else "design", "label": "uses", "message": text, "color": value, "icon": "brush"}
+
+# Official logos from theSVG, built by tools/fetch_logos.py
+LOGOS = json.loads((Path(__file__).parent / "logos.json").read_text(encoding="utf-8")) if (Path(__file__).parent / "logos.json").exists() else {}
+for key in LOGOS:
+    PRESETS[key]["icon"] = "logo"
+    PRESETS[key].pop("mono", None)
 
 # 5x7 pixel font for the artwork
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-!/:.·?,"

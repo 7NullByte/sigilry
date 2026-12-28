@@ -49,6 +49,8 @@ for key, preset in PRESETS.items():
         current = preset["category"]
         lines += ["", f"## {current.title()}", "", "| Badge | Link |", "|---|---|"]
     lines.append(f"| ![{key}](docs/{key}.svg) | `https://sigilry.vercel.app/api/badge?preset={key}` |")
+for key in "javascript typescript python lua rust html css node oracle ovh git github figma adobecc illustrator indesign photoshop".split():
+    save("icon-" + key, {"preset": key, "style": "icon"})
 for style in STYLES:
     save("style-" + style, {"label": "style", "message": style, "style": style, "icon": "star"})
 for theme in THEMES:

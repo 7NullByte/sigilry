@@ -2,7 +2,7 @@ import hashlib
 import re
 from datetime import date
 from html import escape
-from .data import ICONS, PRESETS, THEMES, STYLES, COMPACT_STYLES, ANIMATIONS, FONTS, GLYPHS, ICON_STYLES
+from .data import ICONS, PRESETS, THEMES, STYLES, COMPACT_STYLES, ANIMATIONS, FONTS, GLYPHS, ICON_STYLES, LOGOS
 
 NAMED = {"red": "cf222e", "green": "2ea44f", "blue": "1f6feb", "yellow": "b08800", "orange": "db6d28",
          "purple": "8957e5", "pink": "bf3989", "gray": "6e7781", "black": "111111", "white": "ffffff"}
@@ -78,6 +78,12 @@ def emblem(kind, q, x, y, size, fill):
             return pixels(rows, cols, x + (size - cols * sx) // 2, y + (size - 7 * sy) // 2, sx, sy, fill)
         return (f'<text x="{x + size / 2:g}" y="{y + size * .82:g}" text-anchor="middle" font-weight="bold" '
                 f'font-size="{size * .7:g}" fill="{fill}">{escape(letters)}</text>')
+    if kind == "logo":
+        logo = LOGOS[q["preset"]]
+        href = logo["svg" if q.get("style") == "icon" else "pix"]
+        tile = (f'<rect x="{x - 2:g}" y="{y - 2:g}" width="{size + 4}" height="{size + 4}" rx="3" fill="#f4f5fa"/>'
+                if logo["dark"] and q.get("style") not in ICON_STYLES else "")
+        return f'{tile}<image href="{href}" x="{x:g}" y="{y:g}" width="{size}" height="{size}"/>'
     if kind != "sigil":
         return pixels(ICONS[kind], 8, x, y, size / 8, size / 8, fill)
     bits = int.from_bytes(hashlib.sha256(seed.lower().encode()).digest()[:4], "big") | 1 << 12
@@ -125,6 +131,10 @@ def shape(style, w, h, radius):
         return f'{studs}<rect y="4" width="{w}" height="{h - 4}" rx="2"/>'
     return f'<rect width="{w}" height="{h}" rx="{radius}"/>'
 
+def name_is_logo(q):
+    return (q.get("icon") == "logo" and not q.get("px") and q.get("preset") in LOGOS
+            and not LOGOS[q["preset"]]["white"])  # white logos keep the colored background
+
 def badge(q, uid=""):
     preset = {}
     if q.get("preset"):
@@ -136,6 +146,8 @@ def badge(q, uid=""):
     anim = choose(q, "anim", ANIMATIONS, "none")
     theme = THEMES[choose(q, "theme", THEMES, "classic")]
     label, message = str(q.get("label", ""))[:40], str(q.get("message", "badge"))[:60]
+    if style in ICON_STYLES and name_is_logo(q):
+        q = {"color": "f4f5fa", **q, **({"color": "f4f5fa"} if q.get("color") == PRESETS.get(q.get("preset"), {}).get("color") else {})}
     left = color(q.get("labelColor"), theme[0])
     right = color(q.get("color"), theme[1])
     end = color(q.get("gradient"), right)
@@ -164,13 +176,15 @@ def badge(q, uid=""):
             raise ValueError("rating is 1 to 5")
         message = "★" * int(q["rating"]) + "☆" * (5 - int(q["rating"]))
     name = q.get("icon")
-    if name and name not in ("none", "mono", "sigil") and name not in ICONS:
+    if name and name not in ("none", "mono", "sigil", "logo") and name not in ICONS:
         raise ValueError("unknown icon")
     if q.get("px"):
         custom_rows(q["px"])
         name = name if name == "none" else "custom"
     elif name == "custom":
         raise ValueError("add px=")
+    if name == "logo" and q.get("preset") not in LOGOS:
+        raise ValueError("no logo for this badge")
     if style == "sigil":
         name = name or "sigil"
     name = None if name == "none" else name
@@ -299,12 +313,12 @@ def badge(q, uid=""):
         content += (f'<text x="{lw + 8}" y="14" font-size="9" opacity=".8" fill="{right_text}" textLength="{lt}">{escape(label.upper())}</text>'
                     f'<text x="{lw + 8}" y="29" font-size="14" font-weight="bold" fill="{right_text}" textLength="{mt}">{escape(message)}</text>')
     if style in ICON_STYLES:
-        if style == "icon" and name not in ("sigil", "mono"):
+        if style == "icon" and name not in ("sigil", "mono", "logo"):
             rows = custom_rows(q["px"]) if name == "custom" else ICONS[name]
             n = 8 if name != "custom" else len(rows)
             content = smooth(rows, n, 6, 6, 20 / n, icon_color)
         else:
-            content = emblem(name, q, 8, 8, 16, icon_color)
+            content = emblem(name, q, 6 if name == "logo" else 8, 6 if name == "logo" else 8, 20 if name == "logo" else 16, icon_color)
     def loop(attribute, values, seconds, extra=""):
         tag = "animateTransform" if attribute == "transform" else "animate"
         return f'<{tag} attributeName="{attribute}" values="{values}" dur="{seconds / speed:g}s" repeatCount="indefinite"{extra}/>'

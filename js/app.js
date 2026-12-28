@@ -108,13 +108,14 @@ const clearFields = () => { Object.values(inputs).forEach(e => e.value = ""); dr
 const choose = id => { const keep = [...PERSONAL, "px"].map(k => [k, inputs[k].value]); clearFields(); for (const [k, v] of keep) inputs[k].value = v; drawGrid(inputs.px.value); inputs.preset.value = id; update(); };
 fetch("/api/badge?list=1").then(r => r.json()).then(c => {
   catalog = c;
-  const options = { style: c.styles, theme: c.themes, icon: ["none", "mono", "sigil", ...c.icons], anim: c.animations, github: c.github, font: c.fonts, bold: ["1"], case: ["upper", "lower"] };
+  const options = { style: c.styles, theme: c.themes, icon: ["none", "mono", "sigil", "logo", ...c.icons], anim: c.animations, github: c.github, font: c.fonts, bold: ["1"], case: ["upper", "lower"] };
   for (const [group, names] of Object.entries(GROUPS)) for (const name of names) field(group, name, options[name]);
   inputs.px = document.createElement("input"); drawGrid();
   for (const style of c.styles) button("styles", picture(`label=style&message=${style}&style=${style}`, style), () => { inputs.style.value = style; update(); }).dataset.style = style;
   for (const [id, p] of Object.entries(c.presets)) {
     const b = button("gallery", picture(`preset=${id}`, p.message), () => { choose(id); $("bench").scrollIntoView(); });
-    b.dataset.cat = p.category; b.dataset.text = `${id} ${p.message}`.toLowerCase();
+    b.append(Object.assign(document.createElement("span"), { textContent: p.message }));
+    b.title = `Edit ${p.message}`; b.dataset.cat = p.category; b.dataset.text = `${id} ${p.message}`.toLowerCase();
   }
   for (const name of ["all", ...new Set(Object.values(c.presets).map(p => p.category))]) {
     const b = button("cats", name, () => { category = name; for (const o of $("cats").children) o.setAttribute("aria-pressed", o === b); filter(); });

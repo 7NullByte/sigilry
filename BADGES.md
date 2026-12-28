@@ -319,3 +319,19 @@ Copy a link into any README.
 | ![inkscape](docs/inkscape.svg) | `https://sigilry.vercel.app/api/badge?preset=inkscape` |
 | ![aseprite](docs/aseprite.svg) | `https://sigilry.vercel.app/api/badge?preset=aseprite` |
 | ![krita](docs/krita.svg) | `https://sigilry.vercel.app/api/badge?preset=krita` |
+
+## Tools
+
+| Badge | Link |
+|---|---|
+| ![oracle](docs/oracle.svg) | `https://sigilry.vercel.app/api/badge?preset=oracle` |
+| ![ovh](docs/ovh.svg) | `https://sigilry.vercel.app/api/badge?preset=ovh` |
+
+## Design
+
+| Badge | Link |
+|---|---|
+| ![adobecc](docs/adobecc.svg) | `https://sigilry.vercel.app/api/badge?preset=adobecc` |
+| ![photoshop](docs/photoshop.svg) | `https://sigilry.vercel.app/api/badge?preset=photoshop` |
+| ![illustrator](docs/illustrator.svg) | `https://sigilry.vercel.app/api/badge?preset=illustrator` |
+| ![indesign](docs/indesign.svg) | `https://sigilry.vercel.app/api/badge?preset=indesign` |
