@@ -59,12 +59,21 @@ def custom_rows(value):
     step = 2 if len(value) == 16 else 4
     return [int(value[i:i + step], 16) for i in range(0, len(value), step)]
 
+def is_smooth(q):
+    """style=icon is smooth, icon-pixel is pixels, every other style follows iconStyle."""
+    style = q.get("style")
+    return style == "icon" or (style != "icon-pixel" and q.get("iconStyle") == "smooth")
+
 def emblem(kind, q, x, y, size, fill):
     """Pixel icon, your own drawing, pixel initials, or a mirrored sigil unique to the text."""
     seed = str(q.get("message") or q.get("label") or "sigil")
     if kind == "custom":
         rows = custom_rows(q["px"])
+        if is_smooth(q):
+            return smooth(rows, len(rows), x, y, size / len(rows), fill)
         return pixels(rows, len(rows), x, y, size / len(rows), size / len(rows), fill)
+    if kind in ICONS and is_smooth(q):
+        return smooth(ICONS[kind], 8, x, y, size / 8, fill)
     if kind == "mono":
         letters = (q.get("mono") or "".join(c for c in seed if c.isalnum() or c in "+#")[:2])[:3]
         if letters and all(c in GLYPHS for c in letters.upper()):
@@ -80,7 +89,7 @@ def emblem(kind, q, x, y, size, fill):
                 f'font-size="{size * .7:g}" fill="{fill}">{escape(letters)}</text>')
     if kind == "logo":
         logo = LOGOS[q["preset"]]
-        href = logo["svg" if q.get("style") == "icon" else "pix"]
+        href = logo["svg" if is_smooth(q) else "pix"]
         tile = (f'<rect x="{x - 2:g}" y="{y - 2:g}" width="{size + 4}" height="{size + 4}" rx="3" fill="#f4f5fa"/>'
                 if logo["dark"] and q.get("style") not in ICON_STYLES else "")
         return f'{tile}<image href="{href}" x="{x:g}" y="{y:g}" width="{size}" height="{size}"/>'
@@ -143,6 +152,7 @@ def badge(q, uid=""):
             raise ValueError("unknown preset")
     q = {**preset, **{k: v for k, v in q.items() if v != ""}}
     style = choose(q, "style", STYLES, "sigil")
+    choose(q, "iconStyle", ("pixel", "smooth"), "pixel")
     anim = choose(q, "anim", ANIMATIONS, "none")
     theme = THEMES[choose(q, "theme", THEMES, "classic")]
     label, message = str(q.get("label", ""))[:40], str(q.get("message", "badge"))[:60]

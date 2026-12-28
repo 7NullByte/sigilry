@@ -37,7 +37,7 @@ Sigilry makes README badges and icons. A badge is just a link: paste it and you'
 
 ## What you get
 
-- Official logos, smooth (`style=icon`) or pixelated (every other style).
+- Official logos, pixelated by default or smooth with `iconStyle=smooth`.
 - 21 styles, color themes, animations and your own 8×8 or 16×16 icon.
 - Live GitHub numbers: `?github=stars&repo=OWNER/NAME`.
 
@@ -45,6 +45,7 @@ Sigilry makes README badges and icons. A badge is just a link: paste it and you'
 
 | Name | Value |
 |---|---|
+| `iconStyle` | pixel (default), smooth: how the icon looks inside any badge |
 | `preset` | id from BADGES.md |
 | `label`, `message` | your text (40 and 60 characters) |
 | `style` | sigil, gem, banner, stamp, keycap, cartridge, cut, slant, ticket, brick, terminal, pixel, neon, flat, square, plastic, pill, big, outline, icon, icon-pixel (icon only) |
