@@ -3,14 +3,14 @@
 ![Sigilry, badges with a mark of their own](docs/banner.svg)
 
 [![Open the builder](https://sigilry.vercel.app/api/badge?label=try%20it&message=open%20the%20builder&icon=wand&style=gem&color=8957e5)](https://sigilry.vercel.app)
-[![221 ready-made badges](https://sigilry.vercel.app/api/badge?label=ready-made&message=221%20badges&icon=grid&style=gem&color=1f6feb)](BADGES.md)
+[![233 ready-made badges](https://sigilry.vercel.app/api/badge?label=ready-made&message=233%20badges&icon=grid&style=gem&color=1f6feb)](BADGES.md)
 [![Tests run on GitHub Actions](https://sigilry.vercel.app/api/badge?label=tests&message=GitHub%20Actions&icon=check&style=gem&color=2ea44f)](../../actions/workflows/tests.yml)
 [![No dependencies](https://sigilry.vercel.app/api/badge?label=dependencies&message=none&icon=package&style=gem&color=0f766e)](#run-it-yourself)
 [![MIT license](https://sigilry.vercel.app/api/badge?label=license&message=MIT&icon=book&style=gem&color=b08800)](LICENSE)
 
 </div>
 
-I wanted badges that don't all look the same, so I wrote my own generator. You get 19 styles, pixel icons (or draw your own), a few animations and live numbers from GitHub. A badge is just a link, so you paste it into a README and you're done.
+I wanted badges that don't all look the same, so I wrote my own generator. You get 21 styles, pixel icons (or draw your own), a few animations and live numbers from GitHub. A badge is just a link, so you paste it into a README and you're done.
 
 Built with:
 
@@ -31,7 +31,7 @@ Built with:
 
 ## ![Styles](docs/title-styles.svg)
 
-![sigil](docs/style-sigil.svg) ![gem](docs/style-gem.svg) ![banner](docs/style-banner.svg) ![stamp](docs/style-stamp.svg) ![keycap](docs/style-keycap.svg) ![cartridge](docs/style-cartridge.svg) ![cut](docs/style-cut.svg) ![slant](docs/style-slant.svg) ![ticket](docs/style-ticket.svg) ![brick](docs/style-brick.svg) ![terminal](docs/style-terminal.svg) ![pixel](docs/style-pixel.svg) ![neon](docs/style-neon.svg) ![flat](docs/style-flat.svg) ![square](docs/style-square.svg) ![plastic](docs/style-plastic.svg) ![pill](docs/style-pill.svg) ![big](docs/style-big.svg) ![outline](docs/style-outline.svg)
+![sigil](docs/style-sigil.svg) ![gem](docs/style-gem.svg) ![banner](docs/style-banner.svg) ![stamp](docs/style-stamp.svg) ![keycap](docs/style-keycap.svg) ![cartridge](docs/style-cartridge.svg) ![cut](docs/style-cut.svg) ![slant](docs/style-slant.svg) ![ticket](docs/style-ticket.svg) ![brick](docs/style-brick.svg) ![terminal](docs/style-terminal.svg) ![pixel](docs/style-pixel.svg) ![neon](docs/style-neon.svg) ![flat](docs/style-flat.svg) ![square](docs/style-square.svg) ![plastic](docs/style-plastic.svg) ![pill](docs/style-pill.svg) ![big](docs/style-big.svg) ![outline](docs/style-outline.svg) ![icon](docs/style-icon.svg) ![icon-pixel](docs/style-icon-pixel.svg)
 
 <a id="themes"></a>
 
@@ -83,17 +83,17 @@ Draw your own 8×8 or 16×16 icon in the [builder](https://sigilry.vercel.app); 
 |---|---|
 | `preset` | id from BADGES.md |
 | `label`, `message` | your text (40 and 60 characters) |
-| `style` | sigil, gem, banner, stamp, keycap, cartridge, cut, slant, ticket, brick, terminal, pixel, neon, flat, square, plastic, pill, big, outline |
-| `theme` | classic, midnight, ocean, forest, sunset, candy, retro, mono, aurora |
+| `style` | sigil, gem, banner, stamp, keycap, cartridge, cut, slant, ticket, brick, terminal, pixel, neon, flat, square, plastic, pill, big, outline, icon, icon-pixel (icon only) |
+| `theme` | classic, midnight, ocean, forest, sunset, candy, retro, mono, aurora, lava, ice, gold, grape, slate, matrix |
 | `color`, `labelColor` | right and left background |
 | `gradient`, `labelGradient` | second color of the right and left side |
 | `textColor`, `labelTextColor`, `iconColor` | text and icon colors |
 | `border`, `borderWidth` | border color, 0 to 4 |
 | `font`, `bold`, `case` | sans, serif, mono, round; `1`; upper, lower |
 | `pad`, `radius`, `scale` | 0 to 24, corner radius, 0.5 to 4 |
-| `icon` | none, mono, sigil, star, heart, bolt, check, cross, fire, rocket, code, bug, lock, book, coffee, git, moon, sun, cat, box, crown, gem, skull, ghost, music, globe, key, gear, game, leaf, cloud, server, database, window, terminal, phone, laptop, monitor, chip, eye, chat, envelope, camera, headset, briefcase, megaphone, branch, merge, at, net, layers, grid, chart, table, notebook, link, shield, plane, train, package, wrench, puzzle, plug, brush, wand, flask, cube, cursor |
+| `icon` | none, mono, sigil, star, heart, bolt, check, cross, fire, rocket, code, bug, lock, book, coffee, git, moon, sun, cat, box, crown, gem, skull, ghost, music, globe, key, gear, game, leaf, cloud, server, database, window, terminal, phone, laptop, monitor, chip, eye, chat, envelope, camera, headset, briefcase, megaphone, branch, merge, at, net, layers, grid, chart, table, notebook, link, shield, plane, train, package, wrench, puzzle, plug, brush, wand, flask, cube, cursor, snake, anchor, tree, drop, target, feather, infinity, orb, snow, mountain, hexagon, dice, calc, brackets, sum |
 | `px` | your icon: 16 hex digits (8×8) or 64 (16×16) |
-| `anim`, `speed` | none, pulse, shine, blink, float, flow; 0.25 to 4 |
+| `anim`, `speed` | none, pulse, shine, blink, float, flow, bounce, shake; 0.25 to 4 |
 | `progress` | 0 to 100, draws a bar |
 | `level`, `rating`, `until` | 1 to 5, 1 to 5, YYYY-MM-DD |
 | `stack`, `cols` | up to 30 preset ids, badges per row |

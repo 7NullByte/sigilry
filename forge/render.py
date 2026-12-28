@@ -2,7 +2,7 @@ import hashlib
 import re
 from datetime import date
 from html import escape
-from .data import ICONS, PRESETS, THEMES, STYLES, COMPACT_STYLES, ANIMATIONS, FONTS, GLYPHS
+from .data import ICONS, PRESETS, THEMES, STYLES, COMPACT_STYLES, ANIMATIONS, FONTS, GLYPHS, ICON_STYLES
 
 NAMED = {"red": "cf222e", "green": "2ea44f", "blue": "1f6feb", "yellow": "b08800", "orange": "db6d28",
          "purple": "8957e5", "pink": "bf3989", "gray": "6e7781", "black": "111111", "white": "ffffff"}
@@ -33,6 +33,24 @@ def pixels(rows, width, x, y, sx, sy, fill):
     d = "".join(f"M{x + c * sx:g} {y + r * sy:g}h{sx:g}v{sy:g}h-{sx:g}z"
                 for r, row in enumerate(rows) for c in range(width) if row & (1 << (width - 1 - c)))
     return f'<path fill="{fill}" shape-rendering="crispEdges" d="{d}"/>'
+
+def smooth(rows, width, x, y, s, fill):
+    """The same bitmap with diagonal edges instead of stair steps."""
+    def on(r, c):
+        return 0 <= r < len(rows) and 0 <= c < width and bool(rows[r] >> (width - 1 - c) & 1)
+    d, h = "", s / 2
+    for r in range(len(rows)):
+        for c in range(width):
+            for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+                side, vert, full = on(r, c + dx), on(r + dy, c), on(r, c)
+                cx, cy = x + c * s + h, y + r * s + h
+                if full and (side or vert):
+                    d += f"M{cx:g} {cy:g}h{dx * h:g}v{dy * h:g}h{-dx * h:g}z"
+                elif full or (side and vert):
+                    a, b = f"{cx + dx * h:g} {cy:g}", f"{cx:g} {cy + dy * h:g}"
+                    tip = f"{cx:g} {cy:g}" if full else f"{cx + dx * h:g} {cy + dy * h:g}"
+                    d += f"M{a}L{b}L{tip}z"
+    return f'<path fill="{fill}" d="{d}"/>'
 
 def custom_rows(value):
     """Your own icon: 16 hex digits make 8x8, 64 make 16x16."""
@@ -78,6 +96,10 @@ def number(q, key, default, low, high):
 
 def shape(style, w, h, radius):
     m = h / 2
+    if style == "icon":
+        return f'<rect width="{w}" height="{h}" rx="{radius or 8}"/>'
+    if style == "icon-pixel":
+        return f'<path d="M4 0H{w-4}V2H{w-2}V4H{w}V{h-4}H{w-2}V{h-2}H{w-4}V{h}H4V{h-2}H2V{h-4}H0V4H2V2H4z"/>'
     if style == "gem":
         return f'<path d="M8 0H{w - 8}L{w} {m:g}L{w - 8} {h}H8L0 {m:g}z"/>'
     if style == "banner":
@@ -199,6 +221,10 @@ def badge(q, uid=""):
         if not name:
             lw = 8
         w = lw + mw
+    if style in ICON_STYLES:
+        w = h = mw = 32
+        lw = 0
+        name = name or "sigil"
     radius = {"flat": 3, "plastic": 4, "pill": h / 2, "neon": 4, "outline": 4}.get(style, 0)
     custom_radius = None
     if q.get("radius"):
@@ -272,13 +298,22 @@ def badge(q, uid=""):
         content = "" if not name else emblem(name, q, 12, 8, 20, icon_color) if name == "sigil" else emblem(name, q, 13, 10, 16, icon_color)
         content += (f'<text x="{lw + 8}" y="14" font-size="9" opacity=".8" fill="{right_text}" textLength="{lt}">{escape(label.upper())}</text>'
                     f'<text x="{lw + 8}" y="29" font-size="14" font-weight="bold" fill="{right_text}" textLength="{mt}">{escape(message)}</text>')
+    if style in ICON_STYLES:
+        if style == "icon" and name not in ("sigil", "mono"):
+            rows = custom_rows(q["px"]) if name == "custom" else ICONS[name]
+            n = 8 if name != "custom" else len(rows)
+            content = smooth(rows, n, 6, 6, 20 / n, icon_color)
+        else:
+            content = emblem(name, q, 8, 8, 16, icon_color)
     def loop(attribute, values, seconds, extra=""):
         tag = "animateTransform" if attribute == "transform" else "animate"
         return f'<{tag} attributeName="{attribute}" values="{values}" dur="{seconds / speed:g}s" repeatCount="indefinite"{extra}/>'
 
     motion = {"pulse": lambda: loop("opacity", "1;0.35;1", 1.8),
               "blink": lambda: loop("opacity", "1;0.2", 1.2, ' calcMode="discrete"'),
-              "float": lambda: loop("transform", "0 0;0 -2;0 0;0 2;0 0", 2, ' type="translate"')}.get(anim, lambda: "")()
+              "float": lambda: loop("transform", "0 0;0 -2;0 0;0 2;0 0", 2, ' type="translate"'),
+              "bounce": lambda: loop("transform", "0 0;0 -3;0 0;0 -1;0 0", 1.2, ' type="translate"'),
+              "shake": lambda: loop("transform", "0 0;-2 0;2 0;-1 0;0 0", .6, ' type="translate"')}.get(anim, lambda: "")()
     shine = (f'<path d="M-30 0h14l-10 {h}h-14z" fill="#fff" opacity=".4">'
              f'{loop("transform", f"0 0;{w + 60} 0", 2.4, chr(32) + chr(116) + "ype=" + chr(34) + "translate" + chr(34))}</path>') if anim == "shine" else ""
     frame = ""

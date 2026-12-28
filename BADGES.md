@@ -297,3 +297,25 @@ Copy a link into any README.
 | ![nodeps](docs/nodeps.svg) | `https://sigilry.vercel.app/api/badge?preset=nodeps` |
 | ![selfhosted](docs/selfhosted.svg) | `https://sigilry.vercel.app/api/badge?preset=selfhosted` |
 | ![offline](docs/offline.svg) | `https://sigilry.vercel.app/api/badge?preset=offline` |
+
+## Testing
+
+| Badge | Link |
+|---|---|
+| ![pytest](docs/pytest.svg) | `https://sigilry.vercel.app/api/badge?preset=pytest` |
+| ![jest](docs/jest.svg) | `https://sigilry.vercel.app/api/badge?preset=jest` |
+| ![vitest](docs/vitest.svg) | `https://sigilry.vercel.app/api/badge?preset=vitest` |
+| ![playwright](docs/playwright.svg) | `https://sigilry.vercel.app/api/badge?preset=playwright` |
+| ![cypress](docs/cypress.svg) | `https://sigilry.vercel.app/api/badge?preset=cypress` |
+| ![selenium](docs/selenium.svg) | `https://sigilry.vercel.app/api/badge?preset=selenium` |
+
+## Design
+
+| Badge | Link |
+|---|---|
+| ![figma](docs/figma.svg) | `https://sigilry.vercel.app/api/badge?preset=figma` |
+| ![blender](docs/blender.svg) | `https://sigilry.vercel.app/api/badge?preset=blender` |
+| ![gimp](docs/gimp.svg) | `https://sigilry.vercel.app/api/badge?preset=gimp` |
+| ![inkscape](docs/inkscape.svg) | `https://sigilry.vercel.app/api/badge?preset=inkscape` |
+| ![aseprite](docs/aseprite.svg) | `https://sigilry.vercel.app/api/badge?preset=aseprite` |
+| ![krita](docs/krita.svg) | `https://sigilry.vercel.app/api/badge?preset=krita` |

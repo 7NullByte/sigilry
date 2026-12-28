@@ -9,7 +9,7 @@ const GROUPS = {
 const COLORS = GROUPS.colors;
 const NUMBERS = { speed: [.25,4,.25], progress: [0,100,1], level: [1,5,1], rating: [1,5,1], pad: [0,24,1], radius: [0,18,1], borderWidth: [0,4,.5], scale: [.5,4,.25] };
 const PERSONAL = ["style","theme","anim","speed",...COLORS,...GROUPS.look];
-let inputs = {}, catalog, category = "all", picked = [];
+let view = "", inputs = {}, catalog, category = "all", picked = [];
 const link = params => `${location.origin}/api/badge?${params}`;
 const params = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return p; };
 // alt text should say what the badge says, screen readers read it out
@@ -123,10 +123,33 @@ fetch("/api/badge?list=1").then(r => r.json()).then(c => {
   const saved = new URLSearchParams(location.hash.slice(1));
   if ([...saved].length) { for (const [k, v] of saved) if (inputs[k]) inputs[k].value = v; drawGrid(inputs.px.value); }
   else { inputs.label.value = "made by"; inputs.message.value = "you"; inputs.style.value = "sigil"; }
+  for (const id of ["python","rust","java","go","css","sql","swift","ruby","haskell","bash","elm","julia"])
+    $("parade").append(picture(`preset=${id}&style=icon-pixel&anim=float&speed=${.5 + Math.random() / 2}`, ""));
   update(); filter();
 }).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });
 const copy = (id, text) => { const b = $(id), old = b.textContent; navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1500); }, () => { $("code").value = text; $("code").select(); }); };
 $("search").oninput = filter;
+for (const b of document.querySelectorAll("[data-view]")) b.onclick = () => {
+  view = b.dataset.view;
+  for (const o of document.querySelectorAll("[data-view]")) o.setAttribute("aria-pressed", o === b);
+  Object.keys(catalog.presets).forEach((id, i) => $("gallery").children[i].firstChild.src = link(`preset=${id}${view && "&style=" + view}`));
+};
+$("copyshown").onclick = () => copy("copyshown", Object.entries(catalog.presets)
+  .filter((_, i) => !$("gallery").children[i].hidden)
+  .map(([id, p]) => `![${p.message}](${link(`preset=${id}${view && "&style=" + view}`)})`).join(" "));
+function save(blob, name) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const current = () => fetch(link(params())).then(r => r.text());
+$("svg").onclick = async () => save(new Blob([await current()], { type: "image/svg+xml" }), "badge.svg");
+$("png").onclick = async () => {
+  const image = new Image(), url = URL.createObjectURL(new Blob([await current()], { type: "image/svg+xml" }));
+  image.src = url; await image.decode();
+  const c = document.createElement("canvas"); c.width = image.width * 4; c.height = image.height * 4;
+  c.getContext("2d").drawImage(image, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url); c.toBlob(b => save(b, "badge.png"));
+};
 $("format").onchange = update;
 $("target").oninput = update;
 $("share").onclick = () => copy("share", location.href);

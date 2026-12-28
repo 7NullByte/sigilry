@@ -61,11 +61,12 @@ THEMES = {  # label color, message color
     "aurora": ("1b1140", "0ca678"),
 }
 STYLES = ("sigil", "gem", "banner", "stamp", "keycap", "cartridge", "cut", "slant", "ticket", "brick", "terminal",
-          "pixel", "neon", "flat", "square", "plastic", "pill", "big", "outline")
+          "pixel", "neon", "flat", "square", "plastic", "pill", "big", "outline", "icon", "icon-pixel")
+ICON_STYLES = ("icon", "icon-pixel")  # square, no text
 COMPACT_STYLES = ("flat", "square", "plastic", "pill", "outline")  # 20 px tall
 FONTS = {"sans": "Verdana,DejaVu Sans,sans-serif", "serif": "Georgia,DejaVu Serif,serif",
          "mono": "Consolas,DejaVu Sans Mono,monospace", "round": "Trebuchet MS,Segoe UI,sans-serif"}
-ANIMATIONS = ("none", "pulse", "shine", "blink", "float", "flow")
+ANIMATIONS = ("none", "pulse", "shine", "blink", "float", "flow", "bounce", "shake")
 GITHUB = ("stars", "forks", "issues", "watchers", "license", "language", "release", "lastcommit", "size", "followers", "repos")
 
 # Original symbols for what a thing does (not product logos)
@@ -201,6 +202,34 @@ for key, name in {
 }.items():
     PRESETS[key]["icon"] = name
     PRESETS[key].pop("mono", None)
+
+# more symbols
+ICONS.update({k: bytes.fromhex(v) for k, v in {
+    "snake": "3b20203c04047800", "anchor": "1824187e18995a3c", "tree": "183c7e3c7eff1818", "drop": "08181c3c7e7e7e3c",
+    "target": "3c4299a5a599423c", "feather": "03070f1e3c784080", "infinity": "0000669999660000", "orb": "3c5e9fffffff7e3c",
+    "snow": "995a3ce7e73c5a99", "mountain": "0000081c36637fff", "hexagon": "183c7e7e7e7e3c18", "dice": "ff81a58181a581ff",
+    "calc": "7e427e5a7e5a7e00", "brackets": "e7818181818181e7", "sum": "7e6030181830607e",
+}.items()})
+
+# Languages use symbols instead of initials (use icon=mono to get letters back)
+for pair in ("python:snake javascript:cursor typescript:check rust:wrench go:rocket java:coffee kotlin:crown swift:bolt "
+             "c:chip cpp:layers csharp:music php:server ruby:heart lua:moon dart:target elixir:flask haskell:infinity "
+             "shell:terminal html:window css:brush assembly:chip bash:terminal clojure:link cobol:briefcase crystal:snow "
+             "d:mountain erlang:net fsharp:wand fortran:sum gdscript:game groovy:headset julia:dice matlab:brackets nim:crown "
+             "objectivec:cube ocaml:tree pascal:calc perl:orb powershell:terminal prolog:puzzle r:chart scala:layers "
+             "solidity:hexagon sql:database vhdl:chip verilog:plug zig:bolt v:check mojo:fire gleam:star wasm:package "
+             "scss:brush markdown:notebook latex:book lisp:brackets ada:anchor apex:mountain brainfuck:skull elm:leaf").split():
+    key, name = pair.split(":")
+    PRESETS[key]["icon"] = name
+
+for label, icon, entries in (("tested with", "check", "pytest=Pytest=0a9edc jest=Jest=99425b vitest=Vitest=5a8f29 playwright=Playwright=2d8a43 cypress=Cypress=26704f selenium=Selenium=3b8c2a"),
+                             ("made with", "brush", "figma=Figma=a259ff blender=Blender=c96a00 gimp=GIMP=5c5543 inkscape=Inkscape=333333 aseprite=Aseprite=7d5a66 krita=Krita=2b6fb3")):
+    for entry in entries.split():
+        key, text, value = entry.split("=")
+        PRESETS[key] = {"category": "testing" if icon == "check" else "design", "label": label, "message": text, "color": value, "icon": icon}
+
+THEMES.update({"lava": ("2b0a0a", "e5383b"), "ice": ("0b2545", "277da1"), "gold": ("2b2100", "b08800"),
+               "grape": ("240046", "9d4edd"), "slate": ("22262e", "56616f"), "matrix": ("001400", "0a7d28")})
 
 # 5x7 pixel font for the artwork
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-!/:.·?,"
