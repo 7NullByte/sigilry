@@ -69,7 +69,7 @@ ICON_STYLES = ("icon", "icon-pixel")  # square, no text
 COMPACT_STYLES = ("flat", "square", "plastic", "pill", "outline")  # 20 px tall
 FONTS = {"sans": "Verdana,DejaVu Sans,sans-serif", "serif": "Georgia,DejaVu Serif,serif",
          "mono": "Consolas,DejaVu Sans Mono,monospace", "round": "Trebuchet MS,Segoe UI,sans-serif"}
-ANIMATIONS = ("none", "pulse", "shine", "blink", "float", "flow", "bounce", "shake")
+ANIMATIONS = ("none", "pulse", "shine", "blink", "float", "flow", "bounce", "shake", "jump", "slide", "flash")
 GITHUB = ("stars", "forks", "issues", "watchers", "license", "language", "release", "lastcommit", "size", "followers", "repos")
 
 # Original symbols for what a thing does (not product logos)
@@ -230,6 +230,9 @@ KEYWORDS = dict(pair.split(":") for pair in (
     "idea:bulb downloads:download upload:upload contact:envelope mail:envelope email:envelope chat:chat security:shield "
     "open:lock source:code code:code new:plus help:question issues:bug bugs:bug stars:star forks:branch pets:paw game:game").split())
 FALLBACK = "star bolt rocket fire gem crown leaf moon sun cube orb target flag bulb".split()
+
+THEMES.update({"coffee": ("2b1d14", "8b5e3c"), "mint": ("06281f", "0f8a6d"), "rose": ("3a0d1f", "c9366b"), "sky": ("0c2d48", "1b7fc4"),
+               "steel": ("1f2933", "52606d"), "blood": ("1a0000", "9b111e"), "neonpink": ("14001f", "c51d8a"), "olive": ("232b0c", "6b7b1f")})
 
 # Languages use symbols instead of initials (use icon=mono to get letters back)
 for pair in ("python:snake javascript:cursor typescript:check rust:wrench go:rocket java:coffee kotlin:crown swift:bolt "

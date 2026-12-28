@@ -11,7 +11,7 @@ const GROUPS = {
 const COLORS = GROUPS.colors;
 const NUMBERS = { width: [8,1200,1], height: [8,1200,1], speed: [.25,4,.25], progress: [0,100,1], level: [1,5,1], rating: [1,5,1], pad: [0,24,1], radius: [0,18,1], borderWidth: [0,4,.5], scale: [.5,4,.25] };
 const PERSONAL = ["width","height","background","iconStyle","style","theme","anim","speed",...COLORS,...GROUPS.look];
-let view = "", inputs = {}, catalog, category = "all", picked = [];
+let library = [], view = "", inputs = {}, catalog, category = "all", picked = [];
 const link = params => `${location.origin}/api/badge?${params}`;
 const params = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return p; };
 // alt text should say what the badge says, screen readers read it out
@@ -39,7 +39,8 @@ function thumbs() {
 }
 function picks() {
   const q = $("pick").value.trim().toLowerCase();
-  const found = Object.entries(catalog.presets).filter(([id, p]) => p.icon === "logo" && `${id} ${p.message}`.toLowerCase().includes(q)).slice(0, 12);
+  const all = [...Object.entries(catalog.presets).filter(([, p]) => p.icon === "logo"), ...library.map(([id, message]) => [id, { message }])];
+  const found = all.filter(([id, p]) => `${id} ${p.message}`.toLowerCase().includes(q)).sort((a, b) => (b[0] === q) - (a[0] === q)).slice(0, 24);
   $("picks").replaceChildren(...found.map(([id, p]) => {
     const b = document.createElement("button"); b.type = "button"; b.title = p.message;
     b.append(picture(`preset=${id}&style=icon`, p.message), p.message);
@@ -54,7 +55,7 @@ function update() {
   clearTimeout(timer); timer = setTimeout(thumbs, 250);
   $("preview").src = link(params()); $("preview").classList.toggle("sized", !!(inputs.width.value || inputs.height.value)); $("code").value = snippet(link(params()));
   for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "sigil"));
-  $("add").disabled = !catalog.presets[inputs.preset.value]; $("add").title = "Pick a ready-made badge first"; drawStack();
+  $("add").disabled = !inputs.preset.value; $("add").title = "Pick a ready-made badge first"; drawStack();
 }
 function drawStack() {
   $("stackbox").hidden = !picked.length;
@@ -155,6 +156,11 @@ fetch("/api/badge?list=1").then(r => r.json()).then(c => {
     $("parade").append(picture(`preset=${id}&style=icon-pixel&anim=float&speed=${(.5 + Math.random() / 2).toFixed(2)}`, ""));
   history.replaceState(null, "", location.pathname); // keep the address clean
   update(); filter(); picks();
+  fetch("/api/badge?list=logos").then(r => r.json()).then(list => {
+    library = list;
+    $("pick").placeholder = `Search ${list.length + Object.keys(c.presets).length} badges and logos…`;
+    picks();
+  });
 }).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });
 const copy = (id, text) => { const b = $(id), old = b.textContent; navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1500); }, () => { $("code").value = text; $("code").select(); }); };
 $("search").oninput = filter;
@@ -191,7 +197,7 @@ addEventListener("keydown", e => {
 });
 $("copy").onclick = () => copy("copy", $("code").value);
 $("copystack").onclick = () => copy("copystack", snippet(stackUrl()));
-$("add").onclick = () => { const id = inputs.preset.value; if (catalog.presets[id] && picked.length < 30 && !picked.includes(id)) { picked.push(id); update(); } else $("search").focus(); };
+$("add").onclick = () => { const id = inputs.preset.value; if (id && picked.length < 30 && !picked.includes(id)) { picked.push(id); update(); } else $("search").focus(); };
 $("clear").onclick = () => { picked = []; update(); };
 $("random").onclick = () => { const any = a => a[Math.floor(Math.random() * a.length)]; choose(any(Object.keys(catalog.presets))); inputs.style.value = any(catalog.styles); inputs.anim.value = any(catalog.animations); update(); };
 $("reset").onclick = () => { clearFields(); update(); };

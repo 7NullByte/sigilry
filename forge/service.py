@@ -1,6 +1,7 @@
 import json
 from urllib.parse import parse_qs
 from . import github
+from . import library
 from .data import ANIMATIONS, FONTS, GITHUB, ICONS, PRESETS, STYLES, THEMES
 from .render import badge, stack
 
@@ -9,6 +10,8 @@ def respond(query):
     if len(query) > 2000:
         raise ValueError("query too long")
     q = {k: v[0] for k, v in parse_qs(query, max_num_fields=40).items()}
+    if q.get("list") == "logos":
+        return "application/json", json.dumps([[k, v[0]] for k, v in library.ICONS.items() if k not in PRESETS]), 86400
     if "list" in q:
         catalog = {"presets": PRESETS, "styles": STYLES, "icons": list(ICONS), "themes": list(THEMES),
                    "animations": ANIMATIONS, "github": GITHUB, "fonts": list(FONTS)}

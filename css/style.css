@@ -91,3 +91,4 @@ h2 b { display: inline-grid; place-items: center; width: 28px; height: 28px; bor
 #parade img { width: 56px; height: 56px; }
 .controls { order: -1; }
 #preview.sized { height: auto; max-height: 360px; }
+#styles button { color: #eef0fa; }

@@ -2,6 +2,7 @@ import hashlib
 import re
 from datetime import date
 from html import escape
+from . import library
 from .data import ICONS, PRESETS, THEMES, STYLES, COMPACT_STYLES, ANIMATIONS, FONTS, GLYPHS, ICON_STYLES, LOGOS, KEYWORDS, FALLBACK
 
 NAMED = {"red": "cf222e", "green": "2ea44f", "blue": "1f6feb", "yellow": "b08800", "orange": "db6d28",
@@ -88,8 +89,8 @@ def emblem(kind, q, x, y, size, fill):
         return (f'<text x="{x + size / 2:g}" y="{y + size * .82:g}" text-anchor="middle" font-weight="bold" '
                 f'font-size="{size * .7:g}" fill="{fill}">{escape(letters)}</text>')
     if kind == "logo":
-        logo = LOGOS[q["preset"]]
-        href = logo["svg" if is_smooth(q) else "pix"]
+        logo = library.get(q["preset"])
+        href = library.smooth(q["preset"]) if is_smooth(q) else logo["pix"]
         tile = (f'<rect x="{x - 2:g}" y="{y - 2:g}" width="{size + 4}" height="{size + 4}" rx="3" fill="#f4f5fa"/>'
                 if logo["dark"] and q.get("style") not in ICON_STYLES and q.get("background") != "none" else "")
         return f'{tile}<image href="{href}" x="{x:g}" y="{y:g}" width="{size}" height="{size}"/>'
@@ -141,8 +142,8 @@ def shape(style, w, h, radius):
     return f'<rect width="{w}" height="{h}" rx="{radius}"/>'
 
 def name_is_logo(q):
-    return (q.get("icon") == "logo" and not q.get("px") and q.get("preset") in LOGOS
-            and not LOGOS[q["preset"]]["white"])  # white logos keep the colored background
+    return (q.get("icon") == "logo" and not q.get("px") and library.get(q.get("preset")) is not None
+            and not library.get(q["preset"])["white"])  # white logos keep the colored background
 
 def plain(text):
     return re.sub(r"[^a-z0-9+#]", "", str(text).lower())
@@ -161,7 +162,7 @@ def guess(label, message):
 def badge(q, uid=""):
     preset = {}
     if q.get("preset"):
-        preset = PRESETS.get(q["preset"])
+        preset = PRESETS.get(q["preset"]) or (library.preset(q["preset"]) if q["preset"] in library.ICONS else None)
         if not preset:
             raise ValueError("unknown preset")
     q = {**preset, **{k: v for k, v in q.items() if v != ""}}
@@ -171,7 +172,7 @@ def badge(q, uid=""):
     theme = THEMES[choose(q, "theme", THEMES, "classic")]
     label, message = str(q.get("label", ""))[:40], str(q.get("message", "badge"))[:60]
     if style in ICON_STYLES and name_is_logo(q):
-        q = {"color": "f4f5fa", **q, **({"color": "f4f5fa"} if q.get("color") == PRESETS.get(q.get("preset"), {}).get("color") else {})}
+        q = {"color": "f4f5fa", **q, **({"color": "f4f5fa"} if q.get("color") == preset.get("color") else {})}
     left = color(q.get("labelColor"), theme[0])
     right = color(q.get("color"), theme[1])
     end = color(q.get("gradient"), right)
@@ -207,7 +208,7 @@ def badge(q, uid=""):
         name = name if name == "none" else "custom"
     elif name == "custom":
         raise ValueError("add px=")
-    if name == "logo" and q.get("preset") not in LOGOS:
+    if name == "logo" and library.get(q.get("preset")) is None:
         raise ValueError("no logo for this badge")
     if not name and (style == "sigil" or style in ICON_STYLES):
         name, found = guess(label, message)
@@ -367,7 +368,10 @@ def badge(q, uid=""):
               "blink": lambda: loop("opacity", "1;0.2", 1.2, ' calcMode="discrete"'),
               "float": lambda: loop("transform", "0 0;0 -2;0 0;0 2;0 0", 2, ' type="translate"'),
               "bounce": lambda: loop("transform", "0 0;0 -3;0 0;0 -1;0 0", 1.2, ' type="translate"'),
-              "shake": lambda: loop("transform", "0 0;-2 0;2 0;-1 0;0 0", .6, ' type="translate"')}.get(anim, lambda: "")()
+              "shake": lambda: loop("transform", "0 0;-2 0;2 0;-1 0;0 0", .6, ' type="translate"'),
+              "jump": lambda: loop("transform", "0 0;0 -5;0 0;0 0", 1, ' type="translate"'),
+              "slide": lambda: loop("transform", "-4 0;4 0;-4 0", 2.4, ' type="translate"'),
+              "flash": lambda: loop("opacity", "1;0;1;0;1;1;1;1", 1.6, ' calcMode="discrete"')}.get(anim, lambda: "")()
     shine = (f'<path d="M-30 0h14l-10 {h}h-14z" fill="#fff" opacity=".4">'
              f'{loop("transform", f"0 0;{w + 60} 0", 2.4, chr(32) + chr(116) + "ype=" + chr(34) + "translate" + chr(34))}</path>') if anim == "shine" and not clear else ""
     frame = ""

@@ -96,7 +96,7 @@ Add `anim=NAME`.
 
 ## ![Icons](docs/title-icons.svg)
 
-Official logos come with ready-made badges. Without one, a symbol is picked from the text. `icon=sigil` gives the mirrored sigil, `iconStyle=smooth` smooths the edges.
+Thousands of logos from theSVG work as `preset=NAME` (the folder name on theSVG). Search them in the builder. Smooth versions of rarer logos are fetched from jsDelivr when first used. Without one, a symbol is picked from the text. `icon=sigil` gives the mirrored sigil, `iconStyle=smooth` smooths the edges.
 
 ## ![Personalize](docs/title-personalize.svg)
 
@@ -116,7 +116,7 @@ Official logos come with ready-made badges. Without one, a symbol is picked from
 | `preset` | id from BADGES.md |
 | `label`, `message` | your text (40 and 60 characters) |
 | `style` | sigil, gem, banner, stamp, keycap, cartridge, cut, slant, ticket, brick, terminal, pixel, neon, flat, square, plastic, pill, big, outline, icon, icon-pixel (icon only) |
-| `theme` | classic, midnight, ocean, forest, sunset, candy, retro, mono, aurora, lava, ice, gold, grape, slate, matrix |
+| `theme` | classic, midnight, ocean, forest, sunset, candy, retro, mono, aurora, lava, ice, gold, grape, slate, matrix, coffee, mint, rose, sky, steel, blood, neonpink, olive |
 | `color`, `labelColor` | right and left background |
 | `gradient`, `labelGradient` | second color of the right and left side |
 | `textColor`, `labelTextColor`, `iconColor` | text and icon colors |
@@ -125,7 +125,7 @@ Official logos come with ready-made badges. Without one, a symbol is picked from
 | `pad`, `radius`, `scale` | 0 to 24, corner radius, 0.5 to 4 |
 | `icon` | none, mono, sigil, logo, star, heart, bolt, check, cross, fire, rocket, code, bug, lock, book, coffee, git, moon, sun, cat, box, crown, gem, skull, ghost, music, globe, key, gear, game, leaf, cloud, server, database, window, terminal, phone, laptop, monitor, chip, eye, chat, envelope, camera, headset, briefcase, megaphone, branch, merge, at, net, layers, grid, chart, table, notebook, link, shield, plane, train, package, wrench, puzzle, plug, brush, wand, flask, cube, cursor, snake, anchor, tree, drop, target, feather, infinity, orb, snow, mountain, hexagon, dice, calc, brackets, sum |
 | `px` | your icon: 16 hex digits (8×8) or 64 (16×16) |
-| `anim`, `speed` | none, pulse, shine, blink, float, flow, bounce, shake; 0.25 to 4 |
+| `anim`, `speed` | none, pulse, shine, blink, float, flow, bounce, shake, jump, slide, flash; 0.25 to 4 |
 | `progress` | 0 to 100, draws a bar |
 | `level`, `rating`, `until` | 1 to 5, 1 to 5, YYYY-MM-DD |
 | `stack`, `cols` | up to 30 preset ids, badges per row |
