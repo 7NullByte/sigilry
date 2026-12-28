@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 from forge import github
-from forge.data import ANIMATIONS, ICONS, PRESETS, STYLES, THEMES
+from forge.data import ANIMATIONS, ICONS, LEGACY_STYLES, PRESETS, STYLES, THEMES
 from forge.render import badge
 from forge.service import respond
 
@@ -44,3 +44,13 @@ class BadgeTests(unittest.TestCase):
         for query in ("level=9", "until=soon", "stack=nope"):
             with self.assertRaises(ValueError):
                 respond(query)
+
+    def test_icons_land_on_whole_pixels(self):
+        for style in STYLES:
+            svg = badge({"style": style, "icon": "star", "label": "a"})
+            path = svg.split('shape-rendering="crispEdges" d="')[1].split('"')[0]
+            self.assertNotIn(".", path, style)
+
+    def test_old_style_links_still_work(self):
+        for style in LEGACY_STYLES:
+            ET.fromstring(badge({"style": style, "preset": "python"}))

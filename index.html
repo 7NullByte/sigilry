@@ -3,26 +3,36 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>sigilry: build your own badges</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<link rel="icon" href="docs/logo.svg">
 <style>
-:root{--ink:#1d2440;--paper:#eef1f7;--blue:#2f49d1;--sun:#ffc93c}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:980px;margin:auto;padding:24px 16px}h1{font-size:clamp(2.4rem,8vw,4.5rem);margin:0;font-weight:800;line-height:1}
-#mat{background:var(--blue) linear-gradient(#ffffff22 1px,transparent 1px) 0 0/24px 24px;border-radius:4px 40px 4px 4px;min-height:180px;display:grid;place-items:center;padding:20px;margin:20px 0}
-#preview{max-width:100%;transform:scale(2)}
-.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-label{display:grid;font-size:.85rem}input,select,textarea,button{font:inherit;padding:8px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);width:100%}
-button{background:var(--sun);cursor:pointer;width:auto}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}nav button[aria-pressed=true]{background:var(--blue);color:#fff}#styles button{background:none;border:2px solid transparent}#styles button[aria-pressed=true]{border-color:var(--blue)}.row{display:flex;flex-wrap:wrap;gap:8px}#tray{display:block;max-width:100%;margin:8px 0}#gallery{display:flex;flex-wrap:wrap;gap:8px}#gallery button{background:none;border:0;padding:4px}h2{margin:32px 0 8px;text-transform:capitalize}
+:root{--ink:#eef1f7;--bg:#12172b;--panel:#1d2440;--line:#353f68;--sun:#ffc93c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:20px 16px 60px}.hero{display:block;width:100%;height:auto}
+.bench{display:grid;gap:16px;margin-top:16px}@media(min-width:820px){.bench{grid-template-columns:1fr 1fr;align-items:start}.stick{position:sticky;top:12px}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+#mat{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/22px 22px,var(--bg);min-height:170px;display:grid;place-items:center;border-radius:8px;padding:16px}
+#preview{height:72px;max-width:100%;object-fit:contain}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}label{display:grid;font-size:.85rem;text-transform:capitalize}
+input,select,textarea,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+button,select#format{width:auto;cursor:pointer}#copy{background:var(--sun);color:#1d2440;font-weight:800}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav,.row,#gallery{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}nav button[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
+#gallery button,#styles button{background:none;border:2px solid transparent;padding:4px}#gallery button:hover{border-color:var(--line)}#styles button[aria-pressed=true]{border-color:var(--sun)}
+#gallery img{display:block;height:36px}#tray{max-width:100%}h2{margin:0 0 8px;font-size:1.2rem}#all{margin-top:16px}
 </style>
 <main>
-<h1>sigilry</h1><p>Pick a badge, change anything, copy the link.</p>
+<h1 hidden>Sigilry</h1><img class="hero" src="docs/banner.svg" alt="Sigilry: badges with a mark of their own">
+<div class="bench"><section class="stick">
 <div id="mat"><img id="preview" alt="Badge preview"></div>
+<div id="stackbox" hidden><h2>My stack</h2><img id="tray" alt="Your badge stack"><div class="row"><button id="copystack">Copy stack code</button><button id="clear">Clear stack</button></div></div>
+</section><section>
+<h2>Shape and details</h2>
 <nav id="styles" aria-label="Style"></nav>
 <div class="fields" id="fields"></div>
 <p><label>Markdown<textarea id="code" rows="2" readonly></textarea></label></p>
 <div class="row"><select id="format" aria-label="Code format" style="width:auto"><option>Markdown</option><option>HTML</option><option>URL</option></select><button id="copy">Copy code</button><button id="random">Surprise me</button><button id="add">Add to my stack</button><button id="reset">Reset</button></div>
-<section id="stackbox" hidden><h2>My stack</h2><img id="tray" alt="Your badge stack"><div class="row"><button id="copystack">Copy stack code</button><button id="clear">Clear stack</button></div></section>
-<div id="all"><h2>Ready-made badges</h2><input id="search" placeholder="Search badges" aria-label="Search badges"><nav id="cats" aria-label="Category"></nav><div id="gallery"></div></div>
+</section></div>
+<section id="all"><h2>Ready-made badges</h2><input id="search" placeholder="Search badges" aria-label="Search badges"><nav id="cats" aria-label="Category"></nav><div id="gallery"></div></section>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -34,8 +44,8 @@ const snippet = u => ({ Markdown: `![badge](${u})`, HTML: `<img src="${u.replace
 const stackUrl = () => { const p = new URLSearchParams({ stack: picked.join(",") }); for (const k of ["style", "theme", "anim"]) if (inputs[k].value) p.set(k, inputs[k].value); return link(p); };
 function update() {
   $("preview").src = link(params()); $("code").value = snippet(link(params()));
-  for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "flat"));
-  $("stackbox").hidden = !picked.length; if (picked.length) $("tray").src = stackUrl();
+  for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "sigil"));
+  $("add").disabled = !catalog.presets[inputs.preset.value]; $("add").title = "Pick a ready-made badge first"; $("stackbox").hidden = !picked.length; if (picked.length) $("tray").src = stackUrl();
   history.replaceState(null, "", "#" + params());
 }
 function field(name, options) {

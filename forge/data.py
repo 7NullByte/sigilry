@@ -49,18 +49,19 @@ ICONS = {k: bytes.fromhex(v) for k, v in {
     "star": "1818ff7e3c7e6642", "heart": "0066ffffff7e3c18", "bolt": "0e1c38fe7f1c3870", "check": "00010306cc783000",
     "cross": "c3663c18183c66c3", "fire": "10183c3e7effff7e", "rocket": "183c7e5a7effa581", "code": "002442c3c3422400",
     "bug": "423cff3cff3cbd42", "lock": "3c4242ffe7e7ffff", "book": "00e7dbdbdbdbff00", "coffee": "24489000fcfffc78",
-    "git": "66666666663c1818", "moon": "3c78f0e0e0f0783c", "sun": "915a3cffff3c5a89", "cat": "81c3ffdbffe77e3c",
+    "git": "6066464448706060", "moon": "3c78f0e0e0f0783c", "sun": "915a3cffff3c5a89", "cat": "81c3ffdbffe77e3c",
     "box": "ff81ffa5a58181ff", "crown": "0099dbffffff00ff", "gem": "3c7effff7e3c1800", "skull": "3c7edbdbff7e5a5a",
     "ghost": "3c7edbffffffffa5", "music": "1f1f111111337700", "globe": "3c5ac3ffc35a3c00", "key": "70888870203828 30".replace(" ", ""), "gear": "185a7ee7e77e5a18", "game": "007effbdffffc300", "leaf": "070f3f7f7efc7880",
 }.items()}
 
 THEMES = {  # label color, message color
-    "classic": ("555555", "1f6feb"), "midnight": ("0d1117", "6e40c9"), "ocean": ("03253a", "0077b6"),
+    "classic": ("1d2440", "2f49d1"), "midnight": ("0d1117", "6e40c9"), "ocean": ("03253a", "0077b6"),
     "forest": ("14281d", "2d6a4f"), "sunset": ("2d1b3d", "d9480f"), "candy": ("6a2c70", "c2255c"),
     "retro": ("0f380f", "306230"), "mono": ("111111", "666666"),
     "aurora": ("1b1140", "0ca678"),
 }
-STYLES = ("flat", "square", "plastic", "pill", "big", "pixel", "neon", "outline",
-          "sigil", "cut", "slant", "ticket", "brick", "terminal")
+# Sigilry's own shapes. The older names still work in links but are not offered.
+STYLES = ("sigil", "gem", "banner", "stamp", "keycap", "cartridge", "cut", "slant", "ticket", "brick", "terminal", "pixel", "neon")
+LEGACY_STYLES = ("flat", "square", "plastic", "pill", "big", "outline")
 ANIMATIONS = ("none", "pulse", "shine", "blink", "float", "flow")
 GITHUB = ("stars", "forks", "issues", "watchers", "license", "language", "release", "lastcommit", "size", "followers", "repos")
