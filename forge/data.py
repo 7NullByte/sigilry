@@ -214,6 +214,23 @@ ICONS.update({k: bytes.fromhex(v) for k, v in {
     "calc": "7e427e5a7e5a7e00", "brackets": "e7818181818181e7", "sum": "7e6030181830607e",
 }.items()})
 
+ICONS.update({k: bytes.fromhex(v) for k, v in {
+    "user": "3c3c3c187effffff", "flag": "fcfffffc80808080", "bell": "183c3c7e7eff0018", "clock": "3c5a9999bd81423c",
+    "pin": "3c7e667e3c181818", "home": "183c7effdbc3c3ff", "trophy": "ffff7e7e3c18187e", "gift": "66ffffe7e7e7e7ff",
+    "bulb": "3c7e7e7e3c182418", "download": "1818187e3c1800ff", "upload": "183c7e18181800ff", "paw": "2466667e3c7effff66",
+    "pencil": "060f1e3c78f0e0c0", "sword": "03070e5c386c4400", "question": "3c66060c18180018", "plus": "181818ffff181818",
+}.items()})
+ICONS["paw"] = ICONS["paw"][:8]
+
+# Words in a badge's text that suggest a symbol, for badges with no icon chosen
+KEYWORDS = dict(pair.split(":") for pair in (
+    "made:user by:user author:user maintainer:user team:user version:package release:rocket build:wrench test:flask tests:flask "
+    "passing:check failing:cross license:book docs:book documentation:book status:bell updated:clock last:clock uptime:clock "
+    "location:pin home:home website:globe web:globe winner:trophy award:trophy free:gift donate:heart sponsor:heart love:heart "
+    "idea:bulb downloads:download upload:upload contact:envelope mail:envelope email:envelope chat:chat security:shield "
+    "open:lock source:code code:code new:plus help:question issues:bug bugs:bug stars:star forks:branch pets:paw game:game").split())
+FALLBACK = "star bolt rocket fire gem crown leaf moon sun cube orb target flag bulb".split()
+
 # Languages use symbols instead of initials (use icon=mono to get letters back)
 for pair in ("python:snake javascript:cursor typescript:check rust:wrench go:rocket java:coffee kotlin:crown swift:bolt "
              "c:chip cpp:layers csharp:music php:server ruby:heart lua:moon dart:target elixir:flask haskell:infinity "

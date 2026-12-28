@@ -26,22 +26,87 @@
 
 Sigilry makes README badges and icons. A badge is just a link: paste it and you're done.
 
-## Quick start
+## ![Use a badge](docs/title-use.svg)
 
 ```markdown
 ![Python](https://sigilry.vercel.app/api/badge?preset=python)
-![Python icon](https://sigilry.vercel.app/api/badge?preset=python&style=icon)
-![Python pixel icon](https://sigilry.vercel.app/api/badge?preset=python&style=icon-pixel)
+![Smooth icon](https://sigilry.vercel.app/api/badge?preset=python&iconStyle=smooth)
+![Icon only](https://sigilry.vercel.app/api/badge?preset=python&style=icon)
 ![My stack](https://sigilry.vercel.app/api/badge?stack=javascript,typescript,python,rust,node,git&style=icon&cols=6)
 ```
 
-## What you get
+## ![Styles](docs/title-styles.svg)
 
-- Official logos, pixelated by default or smooth with `iconStyle=smooth`.
-- 21 styles, color themes, animations and your own 8×8 or 16×16 icon.
-- Live GitHub numbers: `?github=stars&repo=OWNER/NAME`.
+Add `style=NAME`.
 
-## Parameters
+![style-banner](docs/style-banner.svg)
+![style-big](docs/style-big.svg)
+![style-brick](docs/style-brick.svg)
+![style-cartridge](docs/style-cartridge.svg)
+![style-cut](docs/style-cut.svg)
+![style-flat](docs/style-flat.svg)
+![style-gem](docs/style-gem.svg)
+![style-icon-pixel](docs/style-icon-pixel.svg)
+![style-icon](docs/style-icon.svg)
+![style-keycap](docs/style-keycap.svg)
+![style-neon](docs/style-neon.svg)
+![style-outline](docs/style-outline.svg)
+![style-pill](docs/style-pill.svg)
+![style-pixel](docs/style-pixel.svg)
+![style-plastic](docs/style-plastic.svg)
+![style-sigil](docs/style-sigil.svg)
+![style-slant](docs/style-slant.svg)
+![style-square](docs/style-square.svg)
+![style-stamp](docs/style-stamp.svg)
+![style-terminal](docs/style-terminal.svg)
+![style-ticket](docs/style-ticket.svg)
+
+## ![Themes](docs/title-themes.svg)
+
+Add `theme=NAME`.
+
+![theme-aurora](docs/theme-aurora.svg)
+![theme-candy](docs/theme-candy.svg)
+![theme-classic](docs/theme-classic.svg)
+![theme-forest](docs/theme-forest.svg)
+![theme-gold](docs/theme-gold.svg)
+![theme-grape](docs/theme-grape.svg)
+![theme-ice](docs/theme-ice.svg)
+![theme-lava](docs/theme-lava.svg)
+![theme-matrix](docs/theme-matrix.svg)
+![theme-midnight](docs/theme-midnight.svg)
+![theme-mono](docs/theme-mono.svg)
+![theme-ocean](docs/theme-ocean.svg)
+![theme-retro](docs/theme-retro.svg)
+![theme-slate](docs/theme-slate.svg)
+![theme-sunset](docs/theme-sunset.svg)
+
+## ![Animations](docs/title-animations.svg)
+
+Add `anim=NAME`.
+
+![anim-blink](docs/anim-blink.svg)
+![anim-bounce](docs/anim-bounce.svg)
+![anim-float](docs/anim-float.svg)
+![anim-flow](docs/anim-flow.svg)
+![anim-none](docs/anim-none.svg)
+![anim-pulse](docs/anim-pulse.svg)
+![anim-shake](docs/anim-shake.svg)
+![anim-shine](docs/anim-shine.svg)
+
+## ![Icons](docs/title-icons.svg)
+
+Official logos come with ready-made badges. Without one, a symbol is picked from the text. `icon=sigil` gives the mirrored sigil, `iconStyle=smooth` smooths the edges.
+
+## ![Personalize](docs/title-personalize.svg)
+
+![custom-border](docs/custom-border.svg)
+![custom-colors](docs/custom-colors.svg)
+![custom-gradient](docs/custom-gradient.svg)
+![custom-own](docs/custom-own.svg)
+![custom-text](docs/custom-text.svg)
+
+## ![Parameters](docs/title-parameters.svg)
 
 | Name | Value |
 |---|---|

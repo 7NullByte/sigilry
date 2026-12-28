@@ -8,7 +8,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from forge.data import PRESETS, EXTRA
 
-ALIAS = {"cpp": "cplusplus c-plus-plus", "csharp": "c-sharp dotnet", "html": "html5", "css": "css3 css", "node": "nodedotjs nodejs",
+ALIAS = {"rails": "ruby-on-rails rubyonrails", "tailwind": "tailwindcss tailwind-css", "unreal": "unrealengine unreal-engine",
+         "cuda": "nvidia", "arch": "archlinux arch-linux", "kali": "kalilinux kali-linux", "raspberrypi": "raspberry-pi",
+         "gitlabci": "gitlab", "scss": "sass", "wasm": "webassembly", "verilog": "systemverilog",
+         "lisp": "common-lisp", "gdscript": "godot godotengine godot-engine", "pygame": "pygame python",
+         "groovy": "apache-groovy apachegroovy",
+         "cpp": "cplusplus c-plus-plus", "csharp": "c-sharp dotnet", "html": "html5", "css": "css3 css", "node": "nodedotjs nodejs",
          "nextjs": "nextdotjs next-js", "vue": "vuedotjs vue", "shell": "gnu-bash bash", "bash": "gnu-bash bash",
          "postgres": "postgresql", "actions": "github-actions", "vscode": "visual-studio-code vscode", "sklearn": "scikit-learn",
          "gcp": "google-cloud", "aws": "amazon-web-services aws", "adobecc": "adobe-creative-cloud", "photoshop": "photoshop adobe-photoshop",

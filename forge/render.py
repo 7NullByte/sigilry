@@ -2,7 +2,7 @@ import hashlib
 import re
 from datetime import date
 from html import escape
-from .data import ICONS, PRESETS, THEMES, STYLES, COMPACT_STYLES, ANIMATIONS, FONTS, GLYPHS, ICON_STYLES, LOGOS
+from .data import ICONS, PRESETS, THEMES, STYLES, COMPACT_STYLES, ANIMATIONS, FONTS, GLYPHS, ICON_STYLES, LOGOS, KEYWORDS, FALLBACK
 
 NAMED = {"red": "cf222e", "green": "2ea44f", "blue": "1f6feb", "yellow": "b08800", "orange": "db6d28",
          "purple": "8957e5", "pink": "bf3989", "gray": "6e7781", "black": "111111", "white": "ffffff"}
@@ -144,6 +144,20 @@ def name_is_logo(q):
     return (q.get("icon") == "logo" and not q.get("px") and q.get("preset") in LOGOS
             and not LOGOS[q["preset"]]["white"])  # white logos keep the colored background
 
+def plain(text):
+    return re.sub(r"[^a-z0-9+#]", "", str(text).lower())
+
+def guess(label, message):
+    """(icon, logo id) picked from the badge text, so the sigil is only drawn when asked for."""
+    words = re.findall(r"[a-z0-9]+", f"{message} {label}".lower())
+    for word in [plain(message), plain(label), *(w for w in words if len(w) > 3)]:
+        if word in LOGOS:
+            return "logo", word
+    for word in words:
+        if word in KEYWORDS or word in ICONS:
+            return KEYWORDS.get(word, word), None
+    return FALLBACK[sum(map(ord, f"{label}{message}")) % len(FALLBACK)], None
+
 def badge(q, uid=""):
     preset = {}
     if q.get("preset"):
@@ -195,8 +209,10 @@ def badge(q, uid=""):
         raise ValueError("add px=")
     if name == "logo" and q.get("preset") not in LOGOS:
         raise ValueError("no logo for this badge")
-    if style == "sigil":
-        name = name or "sigil"
+    if not name and (style == "sigil" or style in ICON_STYLES):
+        name, found = guess(label, message)
+        if found:
+            q = {**q, "preset": found}
     name = None if name == "none" else name
 
     case = choose(q, "case", ("normal", "upper", "lower"), "normal")
@@ -248,7 +264,7 @@ def badge(q, uid=""):
     if style in ICON_STYLES:
         w = h = mw = 32
         lw = 0
-        name = name or "sigil"
+        name = name or guess(label, message)[0]
     radius = {"flat": 3, "plastic": 4, "pill": h / 2, "neon": 4, "outline": 4}.get(style, 0)
     custom_radius = None
     if q.get("radius"):
