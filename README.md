@@ -1,12 +1,20 @@
 <div align="center">
 
-![Sigilry](docs/banner.svg)
+![Sigilry, badges with a mark of their own](docs/banner.svg)
 
-221 ready-made badges · 19 styles · 65 pixel icons · live GitHub numbers · no dependencies
-
-[**Open the builder**](https://sigilry.vercel.app) · [All badges](BADGES.md) · [Parameters](#parameters)
+[![Open the builder](https://sigilry.vercel.app/api/badge?label=try%20it&message=open%20the%20builder&icon=wand&style=gem&color=8957e5)](https://sigilry.vercel.app)
+[![221 ready-made badges](https://sigilry.vercel.app/api/badge?label=ready-made&message=221%20badges&icon=grid&style=gem&color=1f6feb)](BADGES.md)
+[![Tests run on GitHub Actions](https://sigilry.vercel.app/api/badge?label=tests&message=GitHub%20Actions&icon=check&style=gem&color=2ea44f)](../../actions/workflows/tests.yml)
+[![No dependencies](https://sigilry.vercel.app/api/badge?label=dependencies&message=none&icon=package&style=gem&color=0f766e)](#run-it-yourself)
+[![MIT license](https://sigilry.vercel.app/api/badge?label=license&message=MIT&icon=book&style=gem&color=b08800)](LICENSE)
 
 </div>
+
+I wanted badges that don't all look the same, so I wrote my own generator. You get 19 styles, pixel icons (or draw your own), a few animations and live numbers from GitHub. A badge is just a link, so you paste it into a README and you're done.
+
+Built with:
+
+![Python, JavaScript, HTML, CSS, Vercel](https://sigilry.vercel.app/api/badge?stack=python,javascript,html,css,vercel&style=keycap)
 
 <a id="use"></a>
 
@@ -93,3 +101,17 @@ Draw your own 8×8 or 16×16 icon in the [builder](https://sigilry.vercel.app); 
 | `repo` / `user` | OWNER/NAME, or a user name for followers and repos |
 
 Colors are hex without `#`, or red, green, blue, yellow, orange, purple, pink, gray, black, white. Spaces in links are `%20`, and `+` is `%2B`.
+
+<a id="run-it-yourself"></a>
+
+## Run it yourself
+
+```bash
+python tools/serve.py       # site and API on http://localhost:8000
+python -m unittest          # tests
+python tools/make_docs.py   # rebuild the banner, docs/ and BADGES.md
+```
+
+The page is `index.html`, `css/style.css` and `js/app.js`. The drawing happens in `forge/`. To add a badge, add one entry in `forge/data.py`.
+
+Set `GITHUB_TOKEN` on your server if the live numbers start showing `unavailable` (GitHub limits anonymous requests).

@@ -21,11 +21,18 @@ def art(name, w, h, body):
 def artwork():
     mark = emblem("sigil", {"message": "sigilry"}, 8, 8, 40, "#ffc93c")
     art("logo", 56, 56, mark)
-    row = stack({"stack": "python,rust,docker,react", "cols": "4"}).replace("<svg ", '<svg x="0" ', 1)
-    width = float(re.search(r'width="([\d.]+)"', row)[1])
-    art("banner", 900, 260, f'<g transform="translate(183 36) scale(2)">{mark}</g>'
-        + word(299, 52, "SIGILRY", 10, "#ffc93c") + word(265, 148, "BADGES WITH A MARK OF THEIR OWN", 2, "#eef1f7")
-        + f'<g transform="translate({450 - width * .75:g} 190) scale(1.5)">{row}</g>')
+    # pixel grid behind, then two rows of real badges drawn by the engine itself
+    grid = "".join(f'<path d="M{x} 0V320" />' for x in range(30, 900, 30))
+    grid += "".join(f'<path d="M0 {y}H900" />' for y in range(30, 320, 30))
+    body = (f'<g stroke="#1b2142">{grid}</g><g transform="translate(183 36) scale(2)">{mark}</g>'
+            + word(299, 52, "SIGILRY", 10, "#ffc93c") + word(265, 148, "BADGES WITH A MARK OF THEIR OWN", 2, "#eef1f7"))
+    for y, style, ids in ((188, "sigil", "python,rust,docker,react"), (256, "keycap", "linux,typescript,postgres,go,git")):
+        row = stack({"stack": ids, "cols": "5", "style": style})
+        # both rows number their clip paths from 0, so give each row its own prefix
+        row = row.replace('id="', f'id="{style}-').replace("url(#", f"url(#{style}-")
+        width = float(re.search(r'width="([\d.]+)"', row)[1])
+        body += f'<g transform="translate({450 - width * .65:g} {y}) scale(1.3)">{row}</g>'
+    art("banner", 900, 320, body)
     for title in ("Use", "Styles", "Themes", "Animations", "Icons", "Personalize", "Parameters"):
         art("title-" + title.lower(), 900, 52, word(20, 12, title, 4, "#ffc93c"))
 

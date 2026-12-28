@@ -1,154 +1,79 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>sigilry: build your own badges</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigilry: build your own badges</title>
+<meta name="description" content="Make README badges with pixel icons, animations and your own colors. Copy a link, paste it, done.">
 <link rel="icon" href="docs/logo.svg">
-<style>
-:root{--ink:#eef1f7;--bg:#12172b;--panel:#1d2440;--line:#353f68;--sun:#ffc93c}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:1040px;margin:auto;padding:20px 16px 60px}.hero{display:block;width:100%;height:auto}
-.bench{display:grid;gap:16px;margin-top:16px}@media(min-width:820px){.bench{grid-template-columns:1fr 1fr;align-items:start}.stick{position:sticky;top:12px}}
-section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-#mat{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/22px 22px,var(--bg);min-height:170px;display:grid;place-items:center;border-radius:8px;padding:16px}
-#preview{height:72px;max-width:100%;object-fit:contain}
-.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}label{display:grid;font-size:.85rem;text-transform:capitalize}
-input,select,textarea,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
-button,select#format{width:auto;cursor:pointer}#copy{background:var(--sun);color:#1d2440;font-weight:800}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-nav,.row,#gallery{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}nav button[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
-#gallery button,#styles button{background:none;border:2px solid transparent;padding:4px}#gallery button:hover{border-color:var(--line)}#styles button[aria-pressed=true]{border-color:var(--sun)}
-#gallery img{display:block;height:36px}
-details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:800}details .fields{margin-top:10px}
-.color{display:flex;gap:4px}.color input[type=color]{width:42px;flex:none;padding:2px;height:100%}.color input{min-width:0}
-#grid{display:grid;gap:1px;width:min(100%,288px);margin:10px 0;touch-action:none;background:var(--line);border:1px solid var(--line)}
-#grid i{aspect-ratio:1;background:var(--bg);cursor:crosshair}#grid i.on{background:var(--sun)}
-select#size{width:auto}input[type=file]{max-width:260px}label:has(#upload){text-transform:none}#tray{max-width:100%}h2{margin:0 0 8px;font-size:1.2rem}#all{margin-top:16px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="docs/logo.svg" alt="" width="32" height="32">Sigilry</a>
+  <nav><a href="#all">All badges</a></nav>
+</header>
 <main>
-<h1 hidden>Sigilry</h1><img class="hero" src="docs/banner.svg" alt="Sigilry: badges with a mark of their own">
-<div class="bench"><section class="stick">
-<div id="mat"><img id="preview" alt="Badge preview"></div>
-<div id="stackbox" hidden><h2>My stack</h2><img id="tray" alt="Your badge stack"><div class="row"><button id="copystack">Copy stack code</button><button id="clear">Clear stack</button></div></div>
-</section><section>
-<h2>Shape and details</h2>
-<nav id="styles" aria-label="Style"></nav>
-<div class="fields" id="fields"></div>
-<details open><summary>Colors</summary><div class="fields" id="colors"></div></details>
-<details><summary>Text, size and border</summary><div class="fields" id="look"></div></details>
-<details><summary>Draw your own icon</summary>
-<div id="grid" role="group" aria-label="Pixel icon editor"></div>
-<div class="row"><select id="size" aria-label="Grid size"><option value="8">8 × 8</option><option value="16">16 × 16</option></select><button type="button" id="invert">Invert</button><button type="button" id="erase">Remove my icon</button></div>
-<label>Or turn your own image into pixels<input type="file" id="upload" accept="image/*"></label></details>
-<details><summary>Live GitHub numbers</summary><div class="fields" id="live"></div></details>
-<p><label>Markdown<textarea id="code" rows="2" readonly></textarea></label></p>
-<div class="row"><select id="format" aria-label="Code format" style="width:auto"><option>Markdown</option><option>HTML</option><option>URL</option></select><button id="copy">Copy code</button><button id="random">Surprise me</button><button id="add">Add to my stack</button><button id="reset">Reset</button></div>
-</section></div>
-<section id="all"><h2>Ready-made badges</h2><input id="search" placeholder="Search badges" aria-label="Search badges"><nav id="cats" aria-label="Category"></nav><div id="gallery"></div></section>
+  <h1>Badges for your README, drawn your way.</h1>
+  <p class="lead">Pick one, change anything you like, copy the line. No account, nothing to download.</p>
+
+  <div id="bench">
+    <section class="stage">
+      <div id="mat" class="dark"><img id="preview" alt="Badge preview"></div>
+      <div class="row">
+        <span>Preview on</span>
+        <button type="button" data-mat="dark" aria-pressed="true">dark</button>
+        <button type="button" data-mat="light" aria-pressed="false">light</button>
+      </div>
+      <label>Your code<textarea id="code" rows="3" readonly></textarea></label>
+      <label>Where should a click go? (optional)<input id="target" type="url" placeholder="https://github.com/you/project"></label>
+      <div class="row">
+        <select id="format" aria-label="Code format"><option>Markdown</option><option>HTML</option><option>URL</option></select>
+        <button type="button" id="copy" class="primary">Copy code</button>
+        <button type="button" id="add">Add to stack</button>
+        <button type="button" id="share">Copy page link</button>
+      </div>
+      <div id="stackbox" hidden>
+        <h2>Your stack</h2>
+        <img id="tray" alt="Your badge stack">
+        <div id="chips" class="row"></div>
+        <div class="row"><button type="button" id="copystack">Copy stack code</button><button type="button" id="clear">Clear stack</button></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" role="group" aria-label="Settings">
+        <button type="button" data-tab="t-text" aria-pressed="true">Content</button>
+        <button type="button" data-tab="t-shape" aria-pressed="false">Style</button>
+        <button type="button" data-tab="t-color" aria-pressed="false">Colors</button>
+        <button type="button" data-tab="t-look" aria-pressed="false">Type and size</button>
+        <button type="button" data-tab="t-icon" aria-pressed="false">Draw icon</button>
+        <button type="button" data-tab="t-live" aria-pressed="false">GitHub</button>
+      </div>
+      <div id="t-text"><div class="fields" id="fields"></div></div>
+      <div id="t-shape" hidden><div id="styles" class="row" aria-label="Style"></div><div class="fields" id="shape"></div></div>
+      <div id="t-color" hidden><div class="fields" id="colors"></div></div>
+      <div id="t-look" hidden><div class="fields" id="look"></div></div>
+      <div id="t-icon" hidden>
+        <div id="grid" role="group" aria-label="Pixel icon editor"></div>
+        <div class="row"><select id="size" aria-label="Grid size"><option value="8">8 × 8</option><option value="16">16 × 16</option></select><button type="button" id="invert">Invert</button><button type="button" id="erase">Remove my icon</button></div>
+        <label>Or turn a picture into pixels<input type="file" id="upload" accept="image/*"></label>
+      </div>
+      <div id="t-live" hidden><p>Choose a number, then type a repo (owner/name) or a user.</p><div class="fields" id="live"></div></div>
+      <div class="row end"><button type="button" id="random">Surprise me</button><button type="button" id="reset">Start over</button></div>
+    </section>
+  </div>
+
+  <section id="all">
+    <h2>Ready-made badges</h2>
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search badges">
+    <div id="cats" class="row" aria-label="Category"></div>
+    <p id="count" aria-live="polite"></p>
+    <div id="gallery"></div>
+  </section>
 </main>
-<script>
-const $ = id => document.getElementById(id);
-const GROUPS = {
-  fields: ["preset","label","message","style","theme","icon","mono","anim","speed","progress","level","rating","until"],
-  colors: ["color","labelColor","textColor","labelTextColor","iconColor","gradient","labelGradient","border"],
-  look: ["font","bold","case","pad","radius","borderWidth","scale"],
-  live: ["github","repo","user"] };
-const COLORS = GROUPS.colors;
-const NUMBERS = { speed: [.25,4,.25], progress: [0,100,1], level: [1,5,1], rating: [1,5,1], pad: [0,24,1], radius: [0,18,1], borderWidth: [0,4,.5], scale: [.5,4,.25] };
-const PERSONAL = ["style","theme","anim","speed",...COLORS,...GROUPS.look];
-let inputs = {}, catalog, category = "all", picked = [];
-const link = params => `${location.origin}/api/badge?${params}`;
-const params = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return p; };
-const snippet = u => ({ Markdown: `![badge](${u})`, HTML: `<img src="${u.replaceAll("&", "&amp;")}" alt="badge">`, URL: u })[$("format").value];
-const stackUrl = () => { const p = new URLSearchParams({ stack: picked.join(",") }); for (const k of PERSONAL) if (inputs[k].value) p.set(k, inputs[k].value); return link(p); };
-function update() {
-  $("preview").src = link(params()); $("code").value = snippet(link(params()));
-  for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "sigil"));
-  $("add").disabled = !catalog.presets[inputs.preset.value]; $("add").title = "Pick a ready-made badge first"; $("stackbox").hidden = !picked.length; if (picked.length) $("tray").src = stackUrl();
-  history.replaceState(null, "", "#" + params());
-}
-function field(group, name, options) {
-  const label = document.createElement("label"), input = document.createElement(options ? "select" : "input");
-  if (options) for (const o of ["", ...options]) input.add(new Option(o || "default", o));
-  if (NUMBERS[name]) { [input.min, input.max, input.step] = NUMBERS[name]; input.type = "number"; }
-  input.oninput = update; inputs[name] = input;
-  label.append(name.replace(/([A-Z])/g, " $1"));
-  if (COLORS.includes(name)) {
-    const wrap = document.createElement("span"), picker = document.createElement("input");
-    wrap.className = "color"; picker.type = "color"; picker.setAttribute("aria-label", `Pick ${name}`);
-    picker.oninput = () => { input.value = picker.value.slice(1); update(); };
-    input.placeholder = "default"; wrap.append(picker, input); label.append(wrap);
-  } else label.append(input);
-  $(group).append(label);
-}
-let cells = [], size = 8;
-function readGrid() {
-  const rows = []; for (let r = 0; r < size; r++) rows.push(cells.slice(r * size, (r + 1) * size).reduce((n, c) => n * 2 + c.classList.contains("on"), 0));
-  return rows.some(Boolean) ? rows.map(n => n.toString(16).padStart(size / 4, "0")).join("") : "";
-}
-function drawGrid(hex = "") {
-  if (hex.length === 64) size = 16; else if (hex.length === 16) size = 8;
-  $("size").value = size; $("grid").style.gridTemplateColumns = `repeat(${size},1fr)`;
-  cells = Array.from({ length: size * size }, (_, i) => {
-    const c = document.createElement("i"), r = Math.floor(i / size), w = size / 4;
-    if (hex && parseInt(hex.slice(r * w, r * w + w), 16) >> (size - 1 - i % size) & 1) c.className = "on";
-    return c;
-  });
-  $("grid").replaceChildren(...cells);
-}
-const store = () => { inputs.px.value = readGrid(); if (inputs.px.value && inputs.icon.value === "none") inputs.icon.value = ""; update(); };
-let pen = null;
-const paint = e => { const c = document.elementFromPoint(e.clientX, e.clientY); if (pen !== null && cells.includes(c)) { c.classList.toggle("on", pen); store(); } };
-$("grid").onpointerdown = e => { if (!cells.includes(e.target)) return; e.preventDefault(); e.target.releasePointerCapture(e.pointerId); pen = !e.target.classList.contains("on"); paint(e); };
-$("grid").onpointermove = paint;
-addEventListener("pointerup", () => pen = null); addEventListener("pointercancel", () => pen = null);
-$("size").onchange = () => { size = +$("size").value; drawGrid(); store(); };
-$("invert").onclick = () => { for (const c of cells) c.classList.toggle("on"); store(); };
-$("erase").onclick = () => { drawGrid(); $("upload").value = ""; store(); };
-$("upload").onchange = async () => {
-  const file = $("upload").files[0]; if (!file) return;
-  const image = new Image(); image.src = URL.createObjectURL(file);
-  try { await image.decode(); } catch { return; }
-  size = 16; drawGrid();
-  const canvas = document.createElement("canvas"); canvas.width = canvas.height = 16;
-  const ctx = canvas.getContext("2d"), w = image.width || 16, h = image.height || 16, k = 16 / Math.max(w, h);
-  ctx.drawImage(image, (16 - w * k) / 2, (16 - h * k) / 2, w * k, h * k);
-  const d = ctx.getImageData(0, 0, 16, 16).data, clear = d.some((v, i) => i % 4 === 3 && v < 128);
-  cells.forEach((c, i) => c.classList.toggle("on", clear ? d[i * 4 + 3] >= 128 : d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2] < 384));
-  URL.revokeObjectURL(image.src); store();
-};
-function button(parent, content, onclick) { const b = document.createElement("button"); b.type = "button"; b.append(content); b.onclick = onclick; $(parent).append(b); return b; }
-function picture(query, alt) { const i = new Image(); i.loading = "lazy"; i.alt = alt; i.src = link(query); return i; }
-function filter() { const q = $("search").value.toLowerCase(); for (const b of $("gallery").children) b.hidden = !(b.dataset.text.includes(q) && (category === "all" || b.dataset.cat === category)); }
-const clearFields = () => { Object.values(inputs).forEach(e => e.value = ""); drawGrid(); };
-const choose = id => { const keep = [...PERSONAL, "px"].map(k => [k, inputs[k].value]); clearFields(); for (const [k, v] of keep) inputs[k].value = v; drawGrid(inputs.px.value); inputs.preset.value = id; update(); };
-fetch("/api/badge?list=1").then(r => r.json()).then(c => {
-  catalog = c;
-  const options = { style: c.styles, theme: c.themes, icon: ["none", "mono", "sigil", ...c.icons], anim: c.animations, github: c.github, font: c.fonts, bold: ["1"], case: ["upper", "lower"] };
-  for (const [group, names] of Object.entries(GROUPS)) for (const name of names) field(group, name, options[name]);
-  inputs.px = document.createElement("input"); drawGrid();
-  for (const style of c.styles) button("styles", picture(`label=style&message=${style}&style=${style}`, style), () => { inputs.style.value = style; update(); }).dataset.style = style;
-  for (const [id, p] of Object.entries(c.presets)) {
-    const b = button("gallery", picture(`preset=${id}`, p.message), () => { choose(id); scrollTo({ top: 0 }); });
-    b.dataset.cat = p.category; b.dataset.text = `${id} ${p.message}`.toLowerCase();
-  }
-  for (const name of ["all", ...new Set(Object.values(c.presets).map(p => p.category))]) {
-    const b = button("cats", name, () => { category = name; for (const o of $("cats").children) o.setAttribute("aria-pressed", o === b); filter(); });
-    b.setAttribute("aria-pressed", name === "all");
-  }
-  const saved = new URLSearchParams(location.hash.slice(1));
-  if ([...saved].length) { for (const [k, v] of saved) if (inputs[k]) inputs[k].value = v; drawGrid(inputs.px.value); }
-  else { inputs.label.value = "made by"; inputs.message.value = "you"; inputs.style.value = "sigil"; }
-  update();
-}).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });
-const copy = (id, text) => { const b = $(id), old = b.textContent; navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1500); }, () => { $("code").value = text; $("code").select(); }); };
-$("search").oninput = filter;
-$("format").onchange = update;
-$("copy").onclick = () => copy("copy", $("code").value);
-$("copystack").onclick = () => copy("copystack", snippet(stackUrl()));
-$("add").onclick = () => { const id = inputs.preset.value; if (catalog.presets[id] && picked.length < 30 && !picked.includes(id)) { picked.push(id); update(); } else $("search").focus(); };
-$("clear").onclick = () => { picked = []; update(); };
-$("random").onclick = () => { const any = a => a[Math.floor(Math.random() * a.length)]; choose(any(Object.keys(catalog.presets))); inputs.style.value = any(catalog.styles); inputs.anim.value = any(catalog.animations); update(); };
-$("reset").onclick = () => { clearFields(); update(); };
-</script>
+<footer>Sigilry is MIT licensed and runs on plain Python.</footer>
+</body>
 </html>
