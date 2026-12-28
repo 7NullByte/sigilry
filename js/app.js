@@ -1,7 +1,9 @@
 // Builder page. The badges themselves are drawn by /api/badge.
 const $ = id => document.getElementById(id);
 const GROUPS = {
-  fields: ["preset","label","message","icon","mono","progress","level","rating","until"],
+  fields: ["label","message","icon"],
+  hidden: ["preset"],
+  extra: ["mono","progress","level","rating","until"],
   shape: ["style","theme","anim","speed"],
   colors: ["color","labelColor","textColor","labelTextColor","iconColor","gradient","labelGradient","border"],
   look: ["font","bold","case","pad","radius","borderWidth","scale"],
@@ -26,7 +28,30 @@ function snippet(u, alt = altText()) {
   return to ? `[${img}](${to.replaceAll(")", "%29")})` : img;
 }
 const stackUrl = () => { const p = new URLSearchParams({ stack: picked.join(",") }); for (const k of PERSONAL) if (inputs[k].value) p.set(k, inputs[k].value); return link(p); };
+const FEATURED = ["sigil","flat","pill","pixel","neon","keycap","icon","icon-pixel"];
+let allStyles = false, timer;
+function thumbs() {
+  for (const b of $("styles").children) {
+    b.hidden = !allStyles && !FEATURED.includes(b.dataset.style) && b.dataset.style !== inputs.style.value;
+    const p = params(); p.set("style", b.dataset.style);
+    if (!b.hidden) b.firstChild.src = link(p);
+  }
+}
+function picks() {
+  const q = $("pick").value.trim().toLowerCase();
+  const found = Object.entries(catalog.presets).filter(([id, p]) => p.icon === "logo" && `${id} ${p.message}`.toLowerCase().includes(q)).slice(0, 12);
+  $("picks").replaceChildren(...found.map(([id, p]) => {
+    const b = document.createElement("button"); b.type = "button"; b.title = p.message;
+    b.append(picture(`preset=${id}&style=icon`, p.message), p.message);
+    b.onclick = () => choose(id);
+    return b;
+  }));
+  if (!found.length) $("picks").textContent = "No logo found. Fill in the two text fields below instead.";
+}
+$("pick").oninput = picks;
+$("more").onclick = () => { allStyles = !allStyles; $("more").textContent = allStyles ? "Show fewer styles" : "Show all styles"; thumbs(); };
 function update() {
+  clearTimeout(timer); timer = setTimeout(thumbs, 250);
   $("preview").src = link(params()); $("code").value = snippet(link(params()));
   for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "sigil"));
   $("add").disabled = !catalog.presets[inputs.preset.value]; $("add").title = "Pick a ready-made badge first"; drawStack();
@@ -111,7 +136,10 @@ fetch("/api/badge?list=1").then(r => r.json()).then(c => {
   const options = { style: c.styles, theme: c.themes, icon: ["none", "mono", "sigil", "logo", ...c.icons], anim: c.animations, github: c.github, font: c.fonts, bold: ["1"], case: ["upper", "lower"] };
   for (const [group, names] of Object.entries(GROUPS)) for (const name of names) field(group, name, options[name]);
   inputs.px = document.createElement("input"); drawGrid();
-  for (const style of c.styles) button("styles", picture(`label=style&message=${style}&style=${style}`, style), () => { inputs.style.value = style; update(); }).dataset.style = style;
+  for (const style of c.styles) {
+    const b = button("styles", new Image(), () => { inputs.style.value = style; update(); });
+    b.firstChild.alt = ""; b.dataset.style = style; b.append(style);
+  }
   for (const [id, p] of Object.entries(c.presets)) {
     const b = button("gallery", picture(`preset=${id}`, p.message), () => { choose(id); $("bench").scrollIntoView(); });
     b.append(Object.assign(document.createElement("span"), { textContent: p.message }));
@@ -123,10 +151,10 @@ fetch("/api/badge?list=1").then(r => r.json()).then(c => {
   }
   const saved = new URLSearchParams(location.hash.slice(1));
   if ([...saved].length) { for (const [k, v] of saved) if (inputs[k]) inputs[k].value = v; drawGrid(inputs.px.value); }
-  else { inputs.label.value = "made by"; inputs.message.value = "you"; inputs.style.value = "sigil"; }
+  else { inputs.preset.value = "python"; inputs.style.value = "sigil"; }
   for (const id of ["python","rust","java","go","css","sql","swift","ruby","haskell","bash","elm","julia"])
     $("parade").append(picture(`preset=${id}&style=icon-pixel&anim=float&speed=${.5 + Math.random() / 2}`, ""));
-  update(); filter();
+  update(); filter(); picks();
 }).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });
 const copy = (id, text) => { const b = $(id), old = b.textContent; navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1500); }, () => { $("code").value = text; $("code").select(); }); };
 $("search").oninput = filter;
@@ -154,13 +182,6 @@ $("png").onclick = async () => {
 $("format").onchange = update;
 $("target").oninput = update;
 $("share").onclick = () => copy("share", location.href);
-for (const tab of document.querySelectorAll("[data-tab]")) tab.onclick = () => {
-  for (const other of document.querySelectorAll("[data-tab]")) {
-    const on = other === tab;
-    other.setAttribute("aria-pressed", on);
-    $(other.dataset.tab).hidden = !on;
-  }
-};
 for (const b of document.querySelectorAll("[data-mat]")) b.onclick = () => {
   $("mat").className = b.dataset.mat;
   for (const o of document.querySelectorAll("[data-mat]")) o.setAttribute("aria-pressed", o === b);

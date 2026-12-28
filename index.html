@@ -24,48 +24,32 @@
 
   <div id="bench">
     <section class="stage">
+      <h2><b>3</b> Copy it</h2>
       <div id="mat" class="dark"><img id="preview" alt="Badge preview"></div>
-      <div class="row">
-        <span>Preview on</span>
-        <button type="button" data-mat="dark" aria-pressed="true">dark</button>
-        <button type="button" data-mat="light" aria-pressed="false">light</button>
-      </div>
-      <label>Your code<textarea id="code" rows="3" readonly></textarea></label>
-      <label>Where should a click go? (optional)<input id="target" type="url" placeholder="https://github.com/you/project"></label>
-      <div class="row">
-        <select id="format" aria-label="Code format"><option>Markdown</option><option>HTML</option><option>URL</option></select>
-        <button type="button" id="copy" class="primary">Copy code</button>
-        <button type="button" id="add">Add to stack</button>
-        <button type="button" id="share">Copy page link</button>
-      </div>
-      <div class="row"><button type="button" id="svg">Download SVG</button><button type="button" id="png">Download PNG</button></div>
-      <div id="stackbox" hidden>
-        <h2>Your stack</h2>
-        <img id="tray" alt="Your badge stack">
-        <div id="chips" class="row"></div>
-        <div class="row"><button type="button" id="copystack">Copy stack code</button><button type="button" id="clear">Clear stack</button></div>
-      </div>
+      <div class="row"><span>Preview on</span><button type="button" data-mat="dark" aria-pressed="true">dark</button><button type="button" data-mat="light" aria-pressed="false">light</button></div>
+      <div class="row"><select id="format" aria-label="Code format"><option>Markdown</option><option>HTML</option><option>URL</option></select><button type="button" id="copy" class="primary">Copy code</button></div>
+      <textarea id="code" rows="3" readonly aria-label="Your code"></textarea>
+      <div class="row"><button type="button" id="add">Add to stack</button><button type="button" id="svg">SVG</button><button type="button" id="png">PNG</button><button type="button" id="share">Page link</button></div>
+      <label>Click goes to (optional)<input id="target" type="url" placeholder="https://github.com/you/project"></label>
+      <div id="stackbox" hidden><h2>Your stack</h2><img id="tray" alt="Your badge stack"><div id="chips" class="row"></div>
+        <div class="row"><button type="button" id="copystack" class="primary">Copy stack code</button><button type="button" id="clear">Clear</button></div></div>
     </section>
-
     <section class="controls">
-      <div class="tabs" role="group" aria-label="Settings">
-        <button type="button" data-tab="t-text" aria-pressed="true">Content</button>
-        <button type="button" data-tab="t-shape" aria-pressed="false">Style</button>
-        <button type="button" data-tab="t-color" aria-pressed="false">Colors</button>
-        <button type="button" data-tab="t-look" aria-pressed="false">Type and size</button>
-        <button type="button" data-tab="t-icon" aria-pressed="false">Draw icon</button>
-        <button type="button" data-tab="t-live" aria-pressed="false">GitHub</button>
-      </div>
-      <div id="t-text"><div class="fields" id="fields"></div></div>
-      <div id="t-shape" hidden><div id="styles" class="row" aria-label="Style"></div><div class="fields" id="shape"></div></div>
-      <div id="t-color" hidden><div class="fields" id="colors"></div></div>
-      <div id="t-look" hidden><div class="fields" id="look"></div></div>
-      <div id="t-icon" hidden>
-        <div id="grid" role="group" aria-label="Pixel icon editor"></div>
+      <h2><b>1</b> What is it about?</h2>
+      <input id="pick" type="search" placeholder="Type a technology: python, figma, docker…" aria-label="Find a logo">
+      <div id="picks"></div>
+      <div class="fields" id="fields"></div>
+      <h2><b>2</b> How should it look?</h2>
+      <div id="styles" aria-label="Style"></div>
+      <button type="button" id="more">Show all styles</button>
+      <div class="fields" id="shape"></div>
+      <details><summary>Colors</summary><div class="fields" id="colors"></div></details>
+      <details><summary>Text and size</summary><div class="fields" id="look"></div></details>
+      <details><summary>Draw your own icon</summary><div id="grid" role="group" aria-label="Pixel icon editor"></div>
         <div class="row"><select id="size" aria-label="Grid size"><option value="8">8 × 8</option><option value="16">16 × 16</option></select><button type="button" id="invert">Invert</button><button type="button" id="erase">Remove my icon</button></div>
-        <label>Or turn a picture into pixels<input type="file" id="upload" accept="image/*"></label>
-      </div>
-      <div id="t-live" hidden><p>Choose a number, then type a repo (owner/name) or a user.</p><div class="fields" id="live"></div></div>
+        <label>Or turn a picture into pixels<input type="file" id="upload" accept="image/*"></label></details>
+      <details><summary>Live GitHub numbers, progress, rating</summary><div class="fields" id="live"></div><div class="fields" id="extra"></div></details>
+      <div id="hidden" hidden></div>
       <div class="row end"><button type="button" id="random">Surprise me</button><button type="button" id="reset">Start over</button></div>
     </section>
   </div>
@@ -82,7 +66,7 @@
     <h2>How to use</h2>
     <details open><summary>Put a badge in your README</summary><p>Pick a badge, press Copy code and paste the line into README.md.</p></details>
     <details><summary>Show only the icon</summary><p>Add <code>&amp;style=icon</code> for smooth edges or <code>&amp;style=icon-pixel</code> for sharp pixels.</p></details>
-    <details><summary>Use your own picture</summary><p>Open Draw icon, then upload an image or draw on the grid. It is saved inside the link.</p></details>
+    <details><summary>Use your own picture</summary><p>Open “Draw your own icon”, then upload an image or draw on the grid. It is saved inside the link.</p></details>
     <details><summary>Put many badges in one image</summary><p>Choose a ready-made badge, press Add to stack and repeat. A stack holds up to 30.</p></details>
   </section>
 </main>

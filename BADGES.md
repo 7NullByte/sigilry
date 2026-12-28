@@ -335,3 +335,154 @@ Copy a link into any README.
 | ![photoshop](docs/photoshop.svg) | `https://sigilry.vercel.app/api/badge?preset=photoshop` |
 | ![illustrator](docs/illustrator.svg) | `https://sigilry.vercel.app/api/badge?preset=illustrator` |
 | ![indesign](docs/indesign.svg) | `https://sigilry.vercel.app/api/badge?preset=indesign` |
+
+## Languages
+
+| Badge | Link |
+|---|---|
+| ![coffeescript](docs/coffeescript.svg) | `https://sigilry.vercel.app/api/badge?preset=coffeescript` |
+| ![purescript](docs/purescript.svg) | `https://sigilry.vercel.app/api/badge?preset=purescript` |
+| ![sass](docs/sass.svg) | `https://sigilry.vercel.app/api/badge?preset=sass` |
+| ![less](docs/less.svg) | `https://sigilry.vercel.app/api/badge?preset=less` |
+| ![yaml](docs/yaml.svg) | `https://sigilry.vercel.app/api/badge?preset=yaml` |
+| ![json](docs/json.svg) | `https://sigilry.vercel.app/api/badge?preset=json` |
+| ![xml](docs/xml.svg) | `https://sigilry.vercel.app/api/badge?preset=xml` |
+
+## Frameworks
+
+| Badge | Link |
+|---|---|
+| ![redux](docs/redux.svg) | `https://sigilry.vercel.app/api/badge?preset=redux` |
+| ![vite](docs/vite.svg) | `https://sigilry.vercel.app/api/badge?preset=vite` |
+| ![webpack](docs/webpack.svg) | `https://sigilry.vercel.app/api/badge?preset=webpack` |
+| ![babel](docs/babel.svg) | `https://sigilry.vercel.app/api/badge?preset=babel` |
+| ![esbuild](docs/esbuild.svg) | `https://sigilry.vercel.app/api/badge?preset=esbuild` |
+| ![rollupdotjs](docs/rollupdotjs.svg) | `https://sigilry.vercel.app/api/badge?preset=rollupdotjs` |
+| ![axios](docs/axios.svg) | `https://sigilry.vercel.app/api/badge?preset=axios` |
+| ![socketdotio](docs/socketdotio.svg) | `https://sigilry.vercel.app/api/badge?preset=socketdotio` |
+| ![prisma](docs/prisma.svg) | `https://sigilry.vercel.app/api/badge?preset=prisma` |
+| ![sequelize](docs/sequelize.svg) | `https://sigilry.vercel.app/api/badge?preset=sequelize` |
+| ![trpc](docs/trpc.svg) | `https://sigilry.vercel.app/api/badge?preset=trpc` |
+| ![fastify](docs/fastify.svg) | `https://sigilry.vercel.app/api/badge?preset=fastify` |
+| ![hono](docs/hono.svg) | `https://sigilry.vercel.app/api/badge?preset=hono` |
+| ![koa](docs/koa.svg) | `https://sigilry.vercel.app/api/badge?preset=koa` |
+| ![symfony](docs/symfony.svg) | `https://sigilry.vercel.app/api/badge?preset=symfony` |
+| ![wordpress](docs/wordpress.svg) | `https://sigilry.vercel.app/api/badge?preset=wordpress` |
+| ![shopify](docs/shopify.svg) | `https://sigilry.vercel.app/api/badge?preset=shopify` |
+| ![strapi](docs/strapi.svg) | `https://sigilry.vercel.app/api/badge?preset=strapi` |
+| ![gatsby](docs/gatsby.svg) | `https://sigilry.vercel.app/api/badge?preset=gatsby` |
+| ![ember](docs/ember.svg) | `https://sigilry.vercel.app/api/badge?preset=ember` |
+| ![alpinedotjs](docs/alpinedotjs.svg) | `https://sigilry.vercel.app/api/badge?preset=alpinedotjs` |
+| ![htmx](docs/htmx.svg) | `https://sigilry.vercel.app/api/badge?preset=htmx` |
+| ![lit](docs/lit.svg) | `https://sigilry.vercel.app/api/badge?preset=lit` |
+| ![preact](docs/preact.svg) | `https://sigilry.vercel.app/api/badge?preset=preact` |
+| ![qwik](docs/qwik.svg) | `https://sigilry.vercel.app/api/badge?preset=qwik` |
+| ![ionic](docs/ionic.svg) | `https://sigilry.vercel.app/api/badge?preset=ionic` |
+| ![expo](docs/expo.svg) | `https://sigilry.vercel.app/api/badge?preset=expo` |
+| ![storybook](docs/storybook.svg) | `https://sigilry.vercel.app/api/badge?preset=storybook` |
+| ![mui](docs/mui.svg) | `https://sigilry.vercel.app/api/badge?preset=mui` |
+| ![framer](docs/framer.svg) | `https://sigilry.vercel.app/api/badge?preset=framer` |
+
+## Databases
+
+| Badge | Link |
+|---|---|
+| ![mariadb](docs/mariadb.svg) | `https://sigilry.vercel.app/api/badge?preset=mariadb` |
+| ![neo4j](docs/neo4j.svg) | `https://sigilry.vercel.app/api/badge?preset=neo4j` |
+| ![couchdb](docs/couchdb.svg) | `https://sigilry.vercel.app/api/badge?preset=couchdb` |
+| ![influxdb](docs/influxdb.svg) | `https://sigilry.vercel.app/api/badge?preset=influxdb` |
+| ![clickhouse](docs/clickhouse.svg) | `https://sigilry.vercel.app/api/badge?preset=clickhouse` |
+| ![planetscale](docs/planetscale.svg) | `https://sigilry.vercel.app/api/badge?preset=planetscale` |
+| ![neon](docs/neon.svg) | `https://sigilry.vercel.app/api/badge?preset=neon` |
+| ![turso](docs/turso.svg) | `https://sigilry.vercel.app/api/badge?preset=turso` |
+| ![duckdb](docs/duckdb.svg) | `https://sigilry.vercel.app/api/badge?preset=duckdb` |
+| ![appwrite](docs/appwrite.svg) | `https://sigilry.vercel.app/api/badge?preset=appwrite` |
+| ![pocketbase](docs/pocketbase.svg) | `https://sigilry.vercel.app/api/badge?preset=pocketbase` |
+
+## Tools
+
+| Badge | Link |
+|---|---|
+| ![npm](docs/npm.svg) | `https://sigilry.vercel.app/api/badge?preset=npm` |
+| ![yarn](docs/yarn.svg) | `https://sigilry.vercel.app/api/badge?preset=yarn` |
+| ![pnpm](docs/pnpm.svg) | `https://sigilry.vercel.app/api/badge?preset=pnpm` |
+| ![postman](docs/postman.svg) | `https://sigilry.vercel.app/api/badge?preset=postman` |
+| ![insomnia](docs/insomnia.svg) | `https://sigilry.vercel.app/api/badge?preset=insomnia` |
+| ![swagger](docs/swagger.svg) | `https://sigilry.vercel.app/api/badge?preset=swagger` |
+| ![eslint](docs/eslint.svg) | `https://sigilry.vercel.app/api/badge?preset=eslint` |
+| ![prettier](docs/prettier.svg) | `https://sigilry.vercel.app/api/badge?preset=prettier` |
+| ![gradle](docs/gradle.svg) | `https://sigilry.vercel.app/api/badge?preset=gradle` |
+| ![cmake](docs/cmake.svg) | `https://sigilry.vercel.app/api/badge?preset=cmake` |
+| ![notion](docs/notion.svg) | `https://sigilry.vercel.app/api/badge?preset=notion` |
+| ![jira](docs/jira.svg) | `https://sigilry.vercel.app/api/badge?preset=jira` |
+| ![trello](docs/trello.svg) | `https://sigilry.vercel.app/api/badge?preset=trello` |
+| ![linear](docs/linear.svg) | `https://sigilry.vercel.app/api/badge?preset=linear` |
+| ![slack](docs/slack.svg) | `https://sigilry.vercel.app/api/badge?preset=slack` |
+| ![zoom](docs/zoom.svg) | `https://sigilry.vercel.app/api/badge?preset=zoom` |
+| ![sentry](docs/sentry.svg) | `https://sigilry.vercel.app/api/badge?preset=sentry` |
+| ![stripe](docs/stripe.svg) | `https://sigilry.vercel.app/api/badge?preset=stripe` |
+| ![paypal](docs/paypal.svg) | `https://sigilry.vercel.app/api/badge?preset=paypal` |
+
+## Editors
+
+| Badge | Link |
+|---|---|
+| ![pycharm](docs/pycharm.svg) | `https://sigilry.vercel.app/api/badge?preset=pycharm` |
+| ![webstorm](docs/webstorm.svg) | `https://sigilry.vercel.app/api/badge?preset=webstorm` |
+| ![clion](docs/clion.svg) | `https://sigilry.vercel.app/api/badge?preset=clion` |
+| ![vim](docs/vim.svg) | `https://sigilry.vercel.app/api/badge?preset=vim` |
+| ![emacs](docs/emacs.svg) | `https://sigilry.vercel.app/api/badge?preset=emacs` |
+| ![zed](docs/zed.svg) | `https://sigilry.vercel.app/api/badge?preset=zed` |
+| ![cursor](docs/cursor.svg) | `https://sigilry.vercel.app/api/badge?preset=cursor` |
+| ![xcode](docs/xcode.svg) | `https://sigilry.vercel.app/api/badge?preset=xcode` |
+
+## Ai
+
+| Badge | Link |
+|---|---|
+| ![openai](docs/openai.svg) | `https://sigilry.vercel.app/api/badge?preset=openai` |
+| ![anthropic](docs/anthropic.svg) | `https://sigilry.vercel.app/api/badge?preset=anthropic` |
+| ![claude](docs/claude.svg) | `https://sigilry.vercel.app/api/badge?preset=claude` |
+| ![gemini](docs/gemini.svg) | `https://sigilry.vercel.app/api/badge?preset=gemini` |
+| ![perplexity](docs/perplexity.svg) | `https://sigilry.vercel.app/api/badge?preset=perplexity` |
+| ![replicate](docs/replicate.svg) | `https://sigilry.vercel.app/api/badge?preset=replicate` |
+
+## Cloud
+
+| Badge | Link |
+|---|---|
+| ![vultr](docs/vultr.svg) | `https://sigilry.vercel.app/api/badge?preset=vultr` |
+| ![linode](docs/linode.svg) | `https://sigilry.vercel.app/api/badge?preset=linode` |
+| ![hetzner](docs/hetzner.svg) | `https://sigilry.vercel.app/api/badge?preset=hetzner` |
+| ![akamai](docs/akamai.svg) | `https://sigilry.vercel.app/api/badge?preset=akamai` |
+| ![fastly](docs/fastly.svg) | `https://sigilry.vercel.app/api/badge?preset=fastly` |
+| ![coolify](docs/coolify.svg) | `https://sigilry.vercel.app/api/badge?preset=coolify` |
+| ![portainer](docs/portainer.svg) | `https://sigilry.vercel.app/api/badge?preset=portainer` |
+| ![proxmox](docs/proxmox.svg) | `https://sigilry.vercel.app/api/badge?preset=proxmox` |
+
+## Design
+
+| Badge | Link |
+|---|---|
+| ![canva](docs/canva.svg) | `https://sigilry.vercel.app/api/badge?preset=canva` |
+| ![sketch](docs/sketch.svg) | `https://sigilry.vercel.app/api/badge?preset=sketch` |
+| ![affinity](docs/affinity.svg) | `https://sigilry.vercel.app/api/badge?preset=affinity` |
+| ![premierepro](docs/premierepro.svg) | `https://sigilry.vercel.app/api/badge?preset=premierepro` |
+| ![lightroom](docs/lightroom.svg) | `https://sigilry.vercel.app/api/badge?preset=lightroom` |
+
+## Social
+
+| Badge | Link |
+|---|---|
+| ![instagram](docs/instagram.svg) | `https://sigilry.vercel.app/api/badge?preset=instagram` |
+| ![x](docs/x.svg) | `https://sigilry.vercel.app/api/badge?preset=x` |
+| ![facebook](docs/facebook.svg) | `https://sigilry.vercel.app/api/badge?preset=facebook` |
+| ![tiktok](docs/tiktok.svg) | `https://sigilry.vercel.app/api/badge?preset=tiktok` |
+| ![steam](docs/steam.svg) | `https://sigilry.vercel.app/api/badge?preset=steam` |
+| ![spotify](docs/spotify.svg) | `https://sigilry.vercel.app/api/badge?preset=spotify` |
+| ![patreon](docs/patreon.svg) | `https://sigilry.vercel.app/api/badge?preset=patreon` |
+| ![medium](docs/medium.svg) | `https://sigilry.vercel.app/api/badge?preset=medium` |
+| ![devdotto](docs/devdotto.svg) | `https://sigilry.vercel.app/api/badge?preset=devdotto` |
+| ![hashnode](docs/hashnode.svg) | `https://sigilry.vercel.app/api/badge?preset=hashnode` |
+| ![codepen](docs/codepen.svg) | `https://sigilry.vercel.app/api/badge?preset=codepen` |
+| ![matrix](docs/matrix.svg) | `https://sigilry.vercel.app/api/badge?preset=matrix` |

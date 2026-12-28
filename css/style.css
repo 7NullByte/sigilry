@@ -73,3 +73,15 @@ html { scroll-padding-top: 76px; }
 #gallery img { max-width: 100%; object-fit: contain; }
 #gallery span { font-size: .85rem; color: var(--soft); }
 @media (max-width: 600px) { nav { gap: 10px; font-size: .9rem; } #gallery { grid-template-columns: repeat(2, 1fr); } }
+
+/* step-by-step builder */
+.stage h2, .controls h2 { font-size: 1.15rem; margin: 18px 0 10px; }
+h2 b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); margin-right: 8px; }
+#pick { width: 100%; }
+#picks, #styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin: 10px 0; }
+#picks button, #styles button { display: grid; justify-items: center; align-content: center; gap: 6px; min-width: 0; font-size: .8rem; }
+#picks button[hidden], #styles button[hidden] { display: none; }
+#picks img { width: 32px; height: 32px; }
+#styles img { max-width: 100%; height: 32px; object-fit: contain; }
+#styles [aria-pressed="true"] { outline: 3px solid var(--accent); }
+#code { width: 100%; }

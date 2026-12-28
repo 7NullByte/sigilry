@@ -238,8 +238,18 @@ for key, text, value in (("oracle", "Oracle", "c74634"), ("ovh", "OVH", "123f6d"
                          ("photoshop", "Photoshop", "001e36"), ("illustrator", "Illustrator", "330000"), ("indesign", "InDesign", "49021f")):
     PRESETS[key] = {"category": "tools" if key in ("oracle", "ovh") else "design", "label": "uses", "message": text, "color": value, "icon": "brush"}
 
+# More technologies. They appear once tools/fetch_logos.py found a logo for them.
+EXTRA = {}
+for category, names in {'languages': 'solid-js dart julia zig coffeescript=CoffeeScript purescript=PureScript sass=Sass less=Less yaml=YAML json=JSON xml=XML', 'frameworks': 'svelte redux vite=Vite webpack=Webpack babel=Babel esbuild=esbuild rollupdotjs=Rollup axios=Axios socketdotio=Socket.io prisma=Prisma sequelize=Sequelize trpc=tRPC fastify=Fastify hono=Hono koa=Koa symfony=Symfony wordpress=WordPress shopify=Shopify strapi=Strapi gatsby=Gatsby ember=Ember alpinedotjs=Alpine.js htmx=HTMX lit=Lit preact=Preact qwik=Qwik ionic=Ionic expo=Expo storybook=Storybook mui=MUI chakraui=Chakra shadcnui=shadcn/ui radixui=Radix framer=Framer', 'databases': 'mariadb=MariaDB neo4j=Neo4j couchdb=CouchDB influxdb=InfluxDB clickhouse=ClickHouse planetscale=PlanetScale neon=Neon turso=Turso duckdb=DuckDB cockroachlabs=CockroachDB appwrite=Appwrite pocketbase=PocketBase', 'tools': 'npm=npm yarn=Yarn pnpm=pnpm postman=Postman insomnia=Insomnia swagger=Swagger eslint=ESLint prettier=Prettier gradle=Gradle apachemaven=Maven cmake=CMake notion=Notion obsidian=Obsidian jira=Jira trello=Trello linear=Linear slack=Slack zoom=Zoom sentry=Sentry stripe=Stripe paypal=PayPal', 'editors': 'intellijidea=IntelliJ pycharm=PyCharm webstorm=WebStorm clion=CLion sublimetext=Sublime vim=Vim emacs=Emacs zed=Zed cursor=Cursor androidstudio=Android_Studio xcode=Xcode eclipseide=Eclipse', 'ai': 'openai=OpenAI anthropic=Anthropic claude=Claude gemini=Gemini mistralai=Mistral perplexity=Perplexity githubcopilot=Copilot replicate=Replicate', 'cloud': 'vultr=Vultr linode=Linode hetzner=Hetzner akamai=Akamai fastly=Fastly coolify=Coolify portainer=Portainer proxmox=Proxmox', 'design': 'canva=Canva sketch=Sketch affinity=Affinity premierepro=Premiere aftereffects=After_Effects lightroom=Lightroom davinciresolve=DaVinci framer=Framer', 'social': 'instagram=Instagram x=X facebook=Facebook tiktok=TikTok steam=Steam spotify=Spotify patreon=Patreon kofi=Ko-fi medium=Medium devdotto=DEV hashnode=Hashnode stackoverflow=Stack_Overflow codepen=CodePen matrix=Matrix'}.items():
+    for entry in names.split():
+        key, _, text = entry.partition("=")
+        EXTRA.setdefault(key, {"category": category, "label": "uses", "message": (text or key.capitalize()).replace("_", " "), "icon": "package"})
+
 # Official logos from theSVG, built by tools/fetch_logos.py
 LOGOS = json.loads((Path(__file__).parent / "logos.json").read_text(encoding="utf-8")) if (Path(__file__).parent / "logos.json").exists() else {}
+for key, preset in EXTRA.items():
+    if key in LOGOS:
+        PRESETS.setdefault(key, {**preset, "color": LOGOS[key].get("color", "374151")})
 for key in LOGOS:
     PRESETS[key]["icon"] = "logo"
     PRESETS[key].pop("mono", None)
