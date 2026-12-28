@@ -152,8 +152,8 @@ fetch("/api/badge?list=1").then(r => r.json()).then(c => {
   const saved = new URLSearchParams(location.hash.slice(1));
   if ([...saved].length) { for (const [k, v] of saved) if (inputs[k]) inputs[k].value = v; drawGrid(inputs.px.value); }
   else { inputs.preset.value = "python"; inputs.style.value = "sigil"; }
-  for (const id of ["python","rust","java","go","css","sql","swift","ruby","haskell","bash","elm","julia"])
-    $("parade").append(picture(`preset=${id}&style=icon-pixel&anim=float&speed=${.5 + Math.random() / 2}`, ""));
+  for (const id of ["python","rust","java","typescript","css","sql","swift","ruby","haskell","bash","elm","docker"])
+    $("parade").append(picture(`preset=${id}&style=icon-pixel&anim=float&speed=${(.5 + Math.random() / 2).toFixed(2)}`, ""));
   update(); filter(); picks();
 }).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });
 const copy = (id, text) => { const b = $(id), old = b.textContent; navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1500); }, () => { $("code").value = text; $("code").select(); }); };
