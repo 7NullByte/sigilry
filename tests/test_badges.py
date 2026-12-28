@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 from forge import github
-from forge.data import ANIMATIONS, ICONS, LEGACY_STYLES, PRESETS, STYLES, THEMES
+from forge.data import ANIMATIONS, ICONS, PRESETS, STYLES, THEMES
 from forge.render import badge
 from forge.service import respond
 
@@ -51,6 +51,18 @@ class BadgeTests(unittest.TestCase):
             path = svg.split('shape-rendering="crispEdges" d="')[1].split('"')[0]
             self.assertNotIn(".", path, style)
 
-    def test_old_style_links_still_work(self):
-        for style in LEGACY_STYLES:
-            ET.fromstring(badge({"style": style, "preset": "python"}))
+    def test_personalization(self):
+        for style in STYLES:
+            ET.fromstring(badge({"preset": "aws", "style": style, "iconColor": "ffc93c", "border": "red",
+                                 "radius": "6", "labelGradient": "blue", "font": "serif", "bold": "1",
+                                 "case": "upper", "pad": "6", "anim": "float", "speed": "2"}))
+            ET.fromstring(badge({"style": style, "px": "ff" * 32}))
+        for q in ({"px": "zz"}, {"speed": "9"}, {"font": "x"}, {"icon": "custom"}):
+            with self.assertRaises(ValueError):
+                badge(q)
+
+    def test_animations_do_not_depend_on_css(self):
+        for anim in ANIMATIONS[1:]:
+            svg = badge({"anim": anim})
+            self.assertIn("<animate", svg, anim)
+            self.assertNotIn("prefers-reduced-motion", svg)

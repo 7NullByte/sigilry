@@ -60,8 +60,157 @@ THEMES = {  # label color, message color
     "retro": ("0f380f", "306230"), "mono": ("111111", "666666"),
     "aurora": ("1b1140", "0ca678"),
 }
-# Sigilry's own shapes. The older names still work in links but are not offered.
-STYLES = ("sigil", "gem", "banner", "stamp", "keycap", "cartridge", "cut", "slant", "ticket", "brick", "terminal", "pixel", "neon")
-LEGACY_STYLES = ("flat", "square", "plastic", "pill", "big", "outline")
+STYLES = ("sigil", "gem", "banner", "stamp", "keycap", "cartridge", "cut", "slant", "ticket", "brick", "terminal",
+          "pixel", "neon", "flat", "square", "plastic", "pill", "big", "outline")
+COMPACT_STYLES = ("flat", "square", "plastic", "pill", "outline")  # 20 px tall
+FONTS = {"sans": "Verdana,DejaVu Sans,sans-serif", "serif": "Georgia,DejaVu Serif,serif",
+         "mono": "Consolas,DejaVu Sans Mono,monospace", "round": "Trebuchet MS,Segoe UI,sans-serif"}
 ANIMATIONS = ("none", "pulse", "shine", "blink", "float", "flow")
 GITHUB = ("stars", "forks", "issues", "watchers", "license", "language", "release", "lastcommit", "size", "followers", "repos")
+
+# Original symbols for what a thing does (not product logos)
+ICONS.update({k: bytes.fromhex(v) for k, v in {
+    "cloud": "00183c7effff7e00",
+    "server": "ffa1ff00ffa1ff00",
+    "database": "7eff7e817e817e00",
+    "window": "ffafff818181ff00",
+    "terminal": "ff81a191ad81ff00",
+    "phone": "7e424242427e667e",
+    "laptop": "007e4242427eff00",
+    "monitor": "ff818181ff187e00",
+    "chip": "5aff42dbdb42ff5a",
+    "eye": "003c429999423c00",
+    "chat": "7effa5ffff7e3040",
+    "envelope": "00ffc3a59981ff00",
+    "camera": "0038fdcbcbfdfc00",
+    "headset": "3c4281c3c3c30418",
+    "briefcase": "3c24ffffe7ffff00",
+    "megaphone": "030fffffff6f6300",
+    "branch": "6066262428306060",
+    "merge": "6060302824266660",
+    "at": "3c4299a9a99e403e",
+    "net": "c3db245a5a24dbc3",
+    "layers": "187e18817e817e18",
+    "grid": "eeeeee00eeeeee00",
+    "chart": "8082908284a088ff",
+    "table": "ffff91ff91ff91ff",
+    "notebook": "7ec25ac25ac2427e",
+    "link": "0e1329124894c870",
+    "shield": "ffffc3dbdb422418",
+    "plane": "01071b65f9141a10",
+    "train": "7e42427e5a7e2442",
+    "package": "186681e799995a18",
+    "wrench": "0c18191f3f70e0c0",
+    "puzzle": "1818fcfbfbfcfcfc",
+    "plug": "2424ffff7e3c1818",
+    "brush": "03070e1c3070f0e0",
+    "wand": "40e0481c0e070300",
+    "flask": "3c181824427eff7e",
+    "cube": "186681c3a5995a18",
+    "cursor": "80c0e0f0f8e09008",
+}.items()})
+
+# One symbol per preset; language presets keep their pixel initials
+for key, name in {
+    "react": "puzzle",
+    "vue": "window",
+    "svelte": "wand",
+    "angular": "grid",
+    "nextjs": "cursor",
+    "node": "server",
+    "django": "music",
+    "flask": "flask",
+    "fastapi": "plug",
+    "rails": "train",
+    "laravel": "layers",
+    "spring": "gear",
+    "tailwind": "brush",
+    "godot": "game",
+    "unity": "cube",
+    "flutter": "phone",
+    "nuxt": "layers",
+    "astro": "star",
+    "remix": "wand",
+    "solid": "lock",
+    "express": "plug",
+    "nestjs": "grid",
+    "deno": "terminal",
+    "bun": "bolt",
+    "dotnet": "window",
+    "electron": "monitor",
+    "tauri": "window",
+    "reactnative": "phone",
+    "qt": "window",
+    "bootstrap": "grid",
+    "jquery": "cursor",
+    "threejs": "cube",
+    "phoenix": "server",
+    "gin": "bolt",
+    "actix": "bolt",
+    "unreal": "game",
+    "bevy": "cube",
+    "pygame": "game",
+    "pytorch": "net",
+    "tensorflow": "layers",
+    "keras": "layers",
+    "sklearn": "chart",
+    "numpy": "grid",
+    "pandas": "table",
+    "jupyter": "notebook",
+    "opencv": "eye",
+    "huggingface": "chat",
+    "langchain": "link",
+    "ollama": "terminal",
+    "cuda": "chip",
+    "aws": "cloud",
+    "azure": "cloud",
+    "gcp": "globe",
+    "cloudflare": "shield",
+    "netlify": "rocket",
+    "heroku": "layers",
+    "digitalocean": "server",
+    "firebase": "database",
+    "supabase": "database",
+    "railway": "train",
+    "render": "monitor",
+    "fly": "plane",
+    "windows": "window",
+    "macos": "laptop",
+    "ubuntu": "terminal",
+    "debian": "package",
+    "arch": "wrench",
+    "fedora": "server",
+    "kali": "shield",
+    "nixos": "puzzle",
+    "android": "phone",
+    "ios": "phone",
+    "raspberrypi": "chip",
+    "freebsd": "server",
+    "github": "branch",
+    "gitlab": "merge",
+    "discord": "headset",
+    "youtube": "camera",
+    "twitch": "monitor",
+    "reddit": "chat",
+    "linkedin": "briefcase",
+    "mastodon": "megaphone",
+    "bluesky": "at",
+    "telegram": "chat",
+    "email": "envelope",
+    "website": "globe",
+}.items():
+    PRESETS[key]["icon"] = name
+    PRESETS[key].pop("mono", None)
+
+# 5x7 pixel font for the artwork
+UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-!/:.·?,"
+ROWS = ("0E11111F111111 1E11111E11111E 0E11101010110E 1E11111111111E 1F10101E10101F 1F10101E101010 0E11101711110F "
+        "1111111F111111 0E04040404040E 0702020202120C 11121418141211 1010101010101F 111B1515111111 11191513111111 "
+        "0E11111111110E 1E11111E101010 0E11111115120D 1E11111E141211 0F10100E01011E 1F040404040404 1111111111110E "
+        "11111111110A04 1111111515150A 11110A040A1111 11110A04040404 1F01020408101F 0E11131519110E 040C040404040E "
+        "0E11010204081F 1F02040201110E 02060A121F0202 1F101E0101110E 0608101E11110E 1F010204080808 0E11110E11110E "
+        "0E11110F01020C 0000001F000000 04040404040004 01010204081010 00040000040000 00000000000004 00000004000000 "
+        "0E110102040004 00000000000408").split()
+GLYPHS = {c: [int(r[i:i + 2], 16) for i in range(0, 14, 2)] for c, r in zip(UPPER, ROWS)}
+
+GLYPHS.update({c: [int(r[i:i + 2], 16) for i in range(0, 14, 2)] for c, r in {'#': '0A0A1F0A1F0A0A', '+': '0004041F040400', '$': '040F140E051E04', '_': '0000000000001F', '<': '02040810080402', '>': '08040201020408', '{': '06080810080806', '}': '0C02020102020C'}.items()})

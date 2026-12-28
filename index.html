@@ -18,7 +18,12 @@ input,select,textarea,button{font:inherit;padding:7px 10px;border:1px solid var(
 button,select#format{width:auto;cursor:pointer}#copy{background:var(--sun);color:#1d2440;font-weight:800}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 nav,.row,#gallery{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}nav button[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
 #gallery button,#styles button{background:none;border:2px solid transparent;padding:4px}#gallery button:hover{border-color:var(--line)}#styles button[aria-pressed=true]{border-color:var(--sun)}
-#gallery img{display:block;height:36px}#tray{max-width:100%}h2{margin:0 0 8px;font-size:1.2rem}#all{margin-top:16px}
+#gallery img{display:block;height:36px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:800}details .fields{margin-top:10px}
+.color{display:flex;gap:4px}.color input[type=color]{width:42px;flex:none;padding:2px;height:100%}.color input{min-width:0}
+#grid{display:grid;gap:1px;width:min(100%,288px);margin:10px 0;touch-action:none;background:var(--line);border:1px solid var(--line)}
+#grid i{aspect-ratio:1;background:var(--bg);cursor:crosshair}#grid i.on{background:var(--sun)}
+select#size{width:auto}input[type=file]{max-width:260px}label:has(#upload){text-transform:none}#tray{max-width:100%}h2{margin:0 0 8px;font-size:1.2rem}#all{margin-top:16px}
 </style>
 <main>
 <h1 hidden>Sigilry</h1><img class="hero" src="docs/banner.svg" alt="Sigilry: badges with a mark of their own">
@@ -29,6 +34,13 @@ nav,.row,#gallery{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}nav button[a
 <h2>Shape and details</h2>
 <nav id="styles" aria-label="Style"></nav>
 <div class="fields" id="fields"></div>
+<details open><summary>Colors</summary><div class="fields" id="colors"></div></details>
+<details><summary>Text, size and border</summary><div class="fields" id="look"></div></details>
+<details><summary>Draw your own icon</summary>
+<div id="grid" role="group" aria-label="Pixel icon editor"></div>
+<div class="row"><select id="size" aria-label="Grid size"><option value="8">8 × 8</option><option value="16">16 × 16</option></select><button type="button" id="invert">Invert</button><button type="button" id="erase">Remove my icon</button></div>
+<label>Or turn your own image into pixels<input type="file" id="upload" accept="image/*"></label></details>
+<details><summary>Live GitHub numbers</summary><div class="fields" id="live"></div></details>
 <p><label>Markdown<textarea id="code" rows="2" readonly></textarea></label></p>
 <div class="row"><select id="format" aria-label="Code format" style="width:auto"><option>Markdown</option><option>HTML</option><option>URL</option></select><button id="copy">Copy code</button><button id="random">Surprise me</button><button id="add">Add to my stack</button><button id="reset">Reset</button></div>
 </section></div>
@@ -36,31 +48,85 @@ nav,.row,#gallery{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}nav button[a
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const TEXT = ["preset","label","message","mono","color","labelColor","textColor","gradient","progress","level","rating","until","scale","radius","repo","user"];
+const GROUPS = {
+  fields: ["preset","label","message","style","theme","icon","mono","anim","speed","progress","level","rating","until"],
+  colors: ["color","labelColor","textColor","labelTextColor","iconColor","gradient","labelGradient","border"],
+  look: ["font","bold","case","pad","radius","borderWidth","scale"],
+  live: ["github","repo","user"] };
+const COLORS = GROUPS.colors;
+const NUMBERS = { speed: [.25,4,.25], progress: [0,100,1], level: [1,5,1], rating: [1,5,1], pad: [0,24,1], radius: [0,18,1], borderWidth: [0,4,.5], scale: [.5,4,.25] };
+const PERSONAL = ["style","theme","anim","speed",...COLORS,...GROUPS.look];
 let inputs = {}, catalog, category = "all", picked = [];
 const link = params => `${location.origin}/api/badge?${params}`;
 const params = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return p; };
 const snippet = u => ({ Markdown: `![badge](${u})`, HTML: `<img src="${u.replaceAll("&", "&amp;")}" alt="badge">`, URL: u })[$("format").value];
-const stackUrl = () => { const p = new URLSearchParams({ stack: picked.join(",") }); for (const k of ["style", "theme", "anim"]) if (inputs[k].value) p.set(k, inputs[k].value); return link(p); };
+const stackUrl = () => { const p = new URLSearchParams({ stack: picked.join(",") }); for (const k of PERSONAL) if (inputs[k].value) p.set(k, inputs[k].value); return link(p); };
 function update() {
   $("preview").src = link(params()); $("code").value = snippet(link(params()));
   for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "sigil"));
   $("add").disabled = !catalog.presets[inputs.preset.value]; $("add").title = "Pick a ready-made badge first"; $("stackbox").hidden = !picked.length; if (picked.length) $("tray").src = stackUrl();
   history.replaceState(null, "", "#" + params());
 }
-function field(name, options) {
+function field(group, name, options) {
   const label = document.createElement("label"), input = document.createElement(options ? "select" : "input");
   if (options) for (const o of ["", ...options]) input.add(new Option(o || "default", o));
-  input.oninput = update; label.append(name, input); $("fields").append(label); inputs[name] = input;
+  if (NUMBERS[name]) { [input.min, input.max, input.step] = NUMBERS[name]; input.type = "number"; }
+  input.oninput = update; inputs[name] = input;
+  label.append(name.replace(/([A-Z])/g, " $1"));
+  if (COLORS.includes(name)) {
+    const wrap = document.createElement("span"), picker = document.createElement("input");
+    wrap.className = "color"; picker.type = "color"; picker.setAttribute("aria-label", `Pick ${name}`);
+    picker.oninput = () => { input.value = picker.value.slice(1); update(); };
+    input.placeholder = "default"; wrap.append(picker, input); label.append(wrap);
+  } else label.append(input);
+  $(group).append(label);
 }
+let cells = [], size = 8;
+function readGrid() {
+  const rows = []; for (let r = 0; r < size; r++) rows.push(cells.slice(r * size, (r + 1) * size).reduce((n, c) => n * 2 + c.classList.contains("on"), 0));
+  return rows.some(Boolean) ? rows.map(n => n.toString(16).padStart(size / 4, "0")).join("") : "";
+}
+function drawGrid(hex = "") {
+  if (hex.length === 64) size = 16; else if (hex.length === 16) size = 8;
+  $("size").value = size; $("grid").style.gridTemplateColumns = `repeat(${size},1fr)`;
+  cells = Array.from({ length: size * size }, (_, i) => {
+    const c = document.createElement("i"), r = Math.floor(i / size), w = size / 4;
+    if (hex && parseInt(hex.slice(r * w, r * w + w), 16) >> (size - 1 - i % size) & 1) c.className = "on";
+    return c;
+  });
+  $("grid").replaceChildren(...cells);
+}
+const store = () => { inputs.px.value = readGrid(); if (inputs.px.value && inputs.icon.value === "none") inputs.icon.value = ""; update(); };
+let pen = null;
+const paint = e => { const c = document.elementFromPoint(e.clientX, e.clientY); if (pen !== null && cells.includes(c)) { c.classList.toggle("on", pen); store(); } };
+$("grid").onpointerdown = e => { if (!cells.includes(e.target)) return; e.preventDefault(); e.target.releasePointerCapture(e.pointerId); pen = !e.target.classList.contains("on"); paint(e); };
+$("grid").onpointermove = paint;
+addEventListener("pointerup", () => pen = null); addEventListener("pointercancel", () => pen = null);
+$("size").onchange = () => { size = +$("size").value; drawGrid(); store(); };
+$("invert").onclick = () => { for (const c of cells) c.classList.toggle("on"); store(); };
+$("erase").onclick = () => { drawGrid(); $("upload").value = ""; store(); };
+$("upload").onchange = async () => {
+  const file = $("upload").files[0]; if (!file) return;
+  const image = new Image(); image.src = URL.createObjectURL(file);
+  try { await image.decode(); } catch { return; }
+  size = 16; drawGrid();
+  const canvas = document.createElement("canvas"); canvas.width = canvas.height = 16;
+  const ctx = canvas.getContext("2d"), w = image.width || 16, h = image.height || 16, k = 16 / Math.max(w, h);
+  ctx.drawImage(image, (16 - w * k) / 2, (16 - h * k) / 2, w * k, h * k);
+  const d = ctx.getImageData(0, 0, 16, 16).data, clear = d.some((v, i) => i % 4 === 3 && v < 128);
+  cells.forEach((c, i) => c.classList.toggle("on", clear ? d[i * 4 + 3] >= 128 : d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2] < 384));
+  URL.revokeObjectURL(image.src); store();
+};
 function button(parent, content, onclick) { const b = document.createElement("button"); b.type = "button"; b.append(content); b.onclick = onclick; $(parent).append(b); return b; }
 function picture(query, alt) { const i = new Image(); i.loading = "lazy"; i.alt = alt; i.src = link(query); return i; }
 function filter() { const q = $("search").value.toLowerCase(); for (const b of $("gallery").children) b.hidden = !(b.dataset.text.includes(q) && (category === "all" || b.dataset.cat === category)); }
-const clearFields = () => Object.values(inputs).forEach(e => e.value = "");
-const choose = id => { const style = inputs.style.value; clearFields(); inputs.preset.value = id; inputs.style.value = style; update(); };
+const clearFields = () => { Object.values(inputs).forEach(e => e.value = ""); drawGrid(); };
+const choose = id => { const keep = [...PERSONAL, "px"].map(k => [k, inputs[k].value]); clearFields(); for (const [k, v] of keep) inputs[k].value = v; drawGrid(inputs.px.value); inputs.preset.value = id; update(); };
 fetch("/api/badge?list=1").then(r => r.json()).then(c => {
-  catalog = c; TEXT.forEach(n => field(n));
-  field("style", c.styles); field("theme", c.themes); field("icon", ["none", "mono", "sigil", ...c.icons]); field("anim", c.animations); field("github", c.github);
+  catalog = c;
+  const options = { style: c.styles, theme: c.themes, icon: ["none", "mono", "sigil", ...c.icons], anim: c.animations, github: c.github, font: c.fonts, bold: ["1"], case: ["upper", "lower"] };
+  for (const [group, names] of Object.entries(GROUPS)) for (const name of names) field(group, name, options[name]);
+  inputs.px = document.createElement("input"); drawGrid();
   for (const style of c.styles) button("styles", picture(`label=style&message=${style}&style=${style}`, style), () => { inputs.style.value = style; update(); }).dataset.style = style;
   for (const [id, p] of Object.entries(c.presets)) {
     const b = button("gallery", picture(`preset=${id}`, p.message), () => { choose(id); scrollTo({ top: 0 }); });
@@ -71,7 +137,7 @@ fetch("/api/badge?list=1").then(r => r.json()).then(c => {
     b.setAttribute("aria-pressed", name === "all");
   }
   const saved = new URLSearchParams(location.hash.slice(1));
-  if ([...saved].length) for (const [k, v] of saved) { if (inputs[k]) inputs[k].value = v; }
+  if ([...saved].length) { for (const [k, v] of saved) if (inputs[k]) inputs[k].value = v; drawGrid(inputs.px.value); }
   else { inputs.label.value = "made by"; inputs.message.value = "you"; inputs.style.value = "sigil"; }
   update();
 }).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });

@@ -1,17 +1,17 @@
 import json
 from urllib.parse import parse_qs
 from . import github
-from .data import ANIMATIONS, GITHUB, ICONS, PRESETS, STYLES, THEMES
+from .data import ANIMATIONS, FONTS, GITHUB, ICONS, PRESETS, STYLES, THEMES
 from .render import badge, stack
 
 def respond(query):
     """Query string -> (content type, body, cache seconds)."""
     if len(query) > 2000:
         raise ValueError("query too long")
-    q = {k: v[0] for k, v in parse_qs(query, max_num_fields=20).items()}
+    q = {k: v[0] for k, v in parse_qs(query, max_num_fields=40).items()}
     if "list" in q:
         catalog = {"presets": PRESETS, "styles": STYLES, "icons": list(ICONS), "themes": list(THEMES),
-                   "animations": ANIMATIONS, "github": GITHUB}
+                   "animations": ANIMATIONS, "github": GITHUB, "fonts": list(FONTS)}
         return "application/json", json.dumps(catalog), 3600
     if q.get("stack"):
         return "image/svg+xml", stack(q), 86400

@@ -2,7 +2,7 @@ import hashlib
 import re
 from datetime import date
 from html import escape
-from .data import ICONS, PRESETS, THEMES, STYLES, LEGACY_STYLES, ANIMATIONS
+from .data import ICONS, PRESETS, THEMES, STYLES, COMPACT_STYLES, ANIMATIONS, FONTS, GLYPHS
 
 NAMED = {"red": "cf222e", "green": "2ea44f", "blue": "1f6feb", "yellow": "b08800", "orange": "db6d28",
          "purple": "8957e5", "pink": "bf3989", "gray": "6e7781", "black": "111111", "white": "ffffff"}
@@ -29,26 +29,52 @@ def choose(q, key, allowed, default):
         raise ValueError(f"unknown {key}")
     return value
 
-def icon(name, x, y, size, fill):
-    px = size / 8
-    d = "".join(f"M{x + c * px:g} {y + r * px:g}h{px:g}v{px:g}h-{px:g}z"
-                for r, row in enumerate(ICONS[name]) for c in range(8) if row & (128 >> c))
+def pixels(rows, width, x, y, sx, sy, fill):
+    d = "".join(f"M{x + c * sx:g} {y + r * sy:g}h{sx:g}v{sy:g}h-{sx:g}z"
+                for r, row in enumerate(rows) for c in range(width) if row & (1 << (width - 1 - c)))
     return f'<path fill="{fill}" shape-rendering="crispEdges" d="{d}"/>'
 
+def custom_rows(value):
+    """Your own icon: 16 hex digits make 8x8, 64 make 16x16."""
+    if not re.fullmatch(r"[0-9a-fA-F]{16}|[0-9a-fA-F]{64}", value):
+        raise ValueError("px is 16 or 64 hex digits")
+    step = 2 if len(value) == 16 else 4
+    return [int(value[i:i + step], 16) for i in range(0, len(value), step)]
+
 def emblem(kind, q, x, y, size, fill):
-    """Pixel icon, a monogram, or a mirrored sigil unique to the text."""
+    """Pixel icon, your own drawing, pixel initials, or a mirrored sigil unique to the text."""
     seed = str(q.get("message") or q.get("label") or "sigil")
+    if kind == "custom":
+        rows = custom_rows(q["px"])
+        return pixels(rows, len(rows), x, y, size / len(rows), size / len(rows), fill)
     if kind == "mono":
-        letters = q.get("mono") or "".join(c for c in seed if c.isalnum() or c in "+#")[:2]
+        letters = (q.get("mono") or "".join(c for c in seed if c.isalnum() or c in "+#")[:2])[:3]
+        if letters and all(c in GLYPHS for c in letters.upper()):
+            n = len(letters)
+            sx, sy, gap = (2 if n == 1 else 1), 2, 1
+            rows = [0] * 7
+            for c in letters.upper():
+                rows = [(row << (5 + gap)) | (GLYPHS[c][k] << gap) for k, row in enumerate(rows)]
+            rows = [row >> gap for row in rows]
+            cols = n * 6 - gap
+            return pixels(rows, cols, x + (size - cols * sx) // 2, y + (size - 7 * sy) // 2, sx, sy, fill)
         return (f'<text x="{x + size / 2:g}" y="{y + size * .82:g}" text-anchor="middle" font-weight="bold" '
-                f'font-size="{size * .7:g}" fill="{fill}" textLength="{size if len(letters) > 2 else size * .8 if len(letters) > 1 else size * .5:g}" lengthAdjust="spacingAndGlyphs">{escape(letters[:3])}</text>')
+                f'font-size="{size * .7:g}" fill="{fill}">{escape(letters)}</text>')
     if kind != "sigil":
-        return icon(kind, x, y, size, fill)
+        return pixels(ICONS[kind], 8, x, y, size / 8, size / 8, fill)
     bits = int.from_bytes(hashlib.sha256(seed.lower().encode()).digest()[:4], "big") | 1 << 12
     px = size / 5
     d = "".join(f"M{x + c * px:g} {y + row * px:g}h{px:g}v{px:g}h-{px:g}z"
                 for row in range(5) for c in range(5) if bits >> (row * 3 + min(c, 4 - c)) & 1)
     return f'<path fill="{fill}" d="{d}"/>'
+
+def number(q, key, default, low, high):
+    value = q.get(key)
+    if value in (None, ""):
+        return default
+    if not re.fullmatch(r"\d{1,2}(\.\d{1,2})?", str(value)) or not low <= float(value) <= high:
+        raise ValueError(f"{key} is {low} to {high}")
+    return float(value)
 
 def shape(style, w, h, radius):
     m = h / 2
@@ -84,7 +110,7 @@ def badge(q, uid=""):
         if not preset:
             raise ValueError("unknown preset")
     q = {**preset, **{k: v for k, v in q.items() if v != ""}}
-    style = choose(q, "style", STYLES + LEGACY_STYLES, "sigil")
+    style = choose(q, "style", STYLES, "sigil")
     anim = choose(q, "anim", ANIMATIONS, "none")
     theme = THEMES[choose(q, "theme", THEMES, "classic")]
     label, message = str(q.get("label", ""))[:40], str(q.get("message", "badge"))[:60]
@@ -118,13 +144,26 @@ def badge(q, uid=""):
     name = q.get("icon")
     if name and name not in ("none", "mono", "sigil") and name not in ICONS:
         raise ValueError("unknown icon")
-    name = None if name == "none" else name
-
-    q = {**q, "message": message}
+    if q.get("px"):
+        custom_rows(q["px"])
+        name = name if name == "none" else "custom"
+    elif name == "custom":
+        raise ValueError("add px=")
     if style == "sigil":
         name = name or "sigil"
+    name = None if name == "none" else name
+
+    case = choose(q, "case", ("normal", "upper", "lower"), "normal")
+    if case != "normal":
+        label, message = getattr(label, case)(), getattr(message, case)()
+    bold = choose(q, "bold", ("0", "1"), "0") == "1"
+    speed = number(q, "speed", 1, .25, 4)
+    border = number(q, "borderWidth", 1.5 if q.get("border") else 0, 0, 4)
+    extra_pad = int(number(q, "pad", 0, 0, 24))
+
+    q = {**q, "message": message}
     big = style in ("big", "pixel")
-    h, size = (28, 11) if big else (20, 11) if style in LEGACY_STYLES else (24, 11)
+    h, size = (28, 11) if big else (20, 11) if style in COMPACT_STYLES else (24, 11)
     if big:
         label, message = label.upper(), message.upper()
     if style == "brick":
@@ -132,11 +171,14 @@ def badge(q, uid=""):
     if style == "terminal":
         label, left, right = "$ " + label if label else "$", "#0b0f0c", "#0b0f0c"
         end = right
-    font = "monospace" if style in ("pixel", "terminal") else "Verdana,DejaVu Sans,sans-serif"
+    font = FONTS[choose(q, "font", FONTS, "mono" if style in ("pixel", "terminal") else "sans")]
     pad = 12 if big or style in ("gem", "banner", "cartridge", "ticket", "stamp") else 8
+    pad += extra_pad
     iw = 21 if name else 0
     lt = width_of(label, size) if label else 0
     mt = width_of(message, size)
+    if bold or big:
+        lt, mt = round(lt * 1.1), round(mt * 1.1)
     lw = lt + iw + pad * 2 - (4 if name and not label else 0) if label or name else 0
     mw = mt + pad * 2
     if progress is not None:
@@ -153,30 +195,40 @@ def badge(q, uid=""):
     if style == "sigil":
         h = 36
         lt, mt = width_of(label.upper(), 9), round(width_of(message, 14) * 1.12)
-        lw, mw = 36, max(lt, mt) + 16
+        lw, mw = 36 if name else 0, max(lt, mt) + 16 + extra_pad * 2
+        if not name:
+            lw = 8
         w = lw + mw
     radius = {"flat": 3, "plastic": 4, "pill": h / 2, "neon": 4, "outline": 4}.get(style, 0)
+    custom_radius = None
     if q.get("radius"):
         if not re.fullmatch(r"\d{1,2}", q["radius"]):
             raise ValueError("radius is a number")
-        radius = min(int(q["radius"]), h / 2)
+        radius = custom_radius = min(int(q["radius"]), h / 2)
 
     hollow = style in ("outline", "neon")
     fill = f"url(#g{uid})" if end != right else right
     text_color = color(q.get("textColor"), "") if q.get("textColor") else None
-    left_text = text_color or (right if hollow else readable(left))
+    left_text = color(q.get("labelTextColor"), "") if q.get("labelTextColor") else text_color or (right if hollow else readable(left))
     right_text = text_color or (right if hollow else readable(right))
+    if q.get("labelGradient"):
+        left_end = color(q["labelGradient"], left)
+    else:
+        left_end = left
     base = y = h / 2 + (6 if style == "brick" else 4)
     if style == "terminal":
         left_text, right_text = text_color or "#8b949e", text_color or color(q.get("color"), theme[1])
         if readable(right_text) == "#ffffff":
             right_text = "#3fb950"
     defs = f'<clipPath id="c{uid}">{shape(style, w, h, radius)}</clipPath>'
+    if left_end != left and not hollow:
+        defs += f'<linearGradient id="l{uid}"><stop stop-color="{left}"/><stop offset="1" stop-color="{left_end}"/></linearGradient>'
+        left = f"url(#l{uid})"
     flow = ""
     if anim == "flow":
         if end == right:
-            end, fill = left, f"url(#g{uid})"
-        flow = f'<animate attributeName="x1" values="0;1;0" dur="4s" repeatCount="indefinite"/>'
+            end, fill = color(q.get("labelColor"), theme[0]), f"url(#g{uid})"
+        flow = f'<animate attributeName="x1" values="0;1;0" dur="{4 / speed:g}s" repeatCount="indefinite"/>'
     if end != right:
         defs += f'<linearGradient id="g{uid}"><stop stop-color="{right}"/><stop offset="1" stop-color="{end}"/>{flow}</linearGradient>'
     if style == "plastic":
@@ -205,34 +257,45 @@ def badge(q, uid=""):
     if style == "pixel":
         bg += "".join(f'<rect x="{x}" y="{h - 4}" width="{n}" height="4" opacity=".25"/>' for x, n in ((0, w),))
 
+    icon_color = color(q["iconColor"], "") if q.get("iconColor") else left_text
+
     def text(x, value, length, fill_color):
         if not value:
             return ""
-        weight = ' font-weight="bold"' if big else ""
+        weight = ' font-weight="bold"' if big or bold else ""
         return (f'<text x="{x:g}" y="{y:g}" fill="{fill_color}" textLength="{length}" lengthAdjust="spacingAndGlyphs"{weight}>'
                 f'{escape(value)}</text>')
 
-    content = (emblem(name, q, pad - 1, (h - 16) // 2 + (2 if style == "brick" else 0), 16, left_text) if name else "") + text(pad + iw, label, lt, left_text)
+    content = (emblem(name, q, pad - 1, (h - 16) // 2 + (2 if style == "brick" else 0), 16, icon_color) if name else "") + text(pad + iw, label, lt, left_text)
     content += text(lw + pad_x + (mw - mt) / 2, message, mt, right_text)
     if style == "sigil":
-        content = "" if not name else emblem(name, q, 12, 8, 20, left_text) if name == "sigil" else emblem(name, q, 13, 10, 16, left_text)
+        content = "" if not name else emblem(name, q, 12, 8, 20, icon_color) if name == "sigil" else emblem(name, q, 13, 10, 16, icon_color)
         content += (f'<text x="{lw + 8}" y="14" font-size="9" opacity=".8" fill="{right_text}" textLength="{lt}">{escape(label.upper())}</text>'
                     f'<text x="{lw + 8}" y="29" font-size="14" font-weight="bold" fill="{right_text}" textLength="{mt}">{escape(message)}</text>')
-    css = {"none": "", "pulse": ".a{animation:p 2s ease-in-out infinite}@keyframes p{50%{opacity:.55}}",
-           "blink": ".a{animation:b 1.2s step-end infinite}@keyframes b{50%{opacity:.3}}",
-           "float": ".a{animation:f 2s ease-in-out infinite}@keyframes f{50%{transform:translateY(-1.5px)}}", "flow": "",
-           "shine": ".s{animation:s 2.8s linear infinite}@keyframes s{to{transform:translateX(%dpx)}}" % (w + 60)}[anim]
-    for old, new in ((".a{", f".a{uid}{{"), (".s{", f".s{uid}{{")):
-        css = css.replace(old, new)
-    css = re.sub(r"(animation:|@keyframes )([pbfs])\b", rf"\g<1>\g<2>{uid}", css)
-    if anim != "none":
-        css += f"@media(prefers-reduced-motion:reduce){{.a{uid},.s{uid}{{animation:none}}}}"
-    shine = f'<path class="s{uid}" d="M-30 0h14l-10 {h}h-14z" fill="#fff" opacity=".35"/>' if anim == "shine" else ""
+    def loop(attribute, values, seconds, extra=""):
+        tag = "animateTransform" if attribute == "transform" else "animate"
+        return f'<{tag} attributeName="{attribute}" values="{values}" dur="{seconds / speed:g}s" repeatCount="indefinite"{extra}/>'
+
+    motion = {"pulse": lambda: loop("opacity", "1;0.35;1", 1.8),
+              "blink": lambda: loop("opacity", "1;0.2", 1.2, ' calcMode="discrete"'),
+              "float": lambda: loop("transform", "0 0;0 -2;0 0;0 2;0 0", 2, ' type="translate"')}.get(anim, lambda: "")()
+    shine = (f'<path d="M-30 0h14l-10 {h}h-14z" fill="#fff" opacity=".4">'
+             f'{loop("transform", f"0 0;{w + 60} 0", 2.4, chr(32) + chr(116) + "ype=" + chr(34) + "translate" + chr(34))}</path>') if anim == "shine" else ""
+    frame = ""
+    if border:
+        stroke = color(q.get("border"), "ffffff")
+        frame = shape(style, w, h, radius).replace("/>", f' fill="none" stroke="{stroke}" stroke-width="{border * 2:g}"/>')
+    if custom_radius is not None:
+        defs += f'<clipPath id="r{uid}"><rect width="{w}" height="{h}" rx="{custom_radius}"/></clipPath>'
+        if frame:
+            frame += f'<rect width="{w}" height="{h}" rx="{custom_radius}" fill="none" stroke="{stroke}" stroke-width="{border * 2:g}"/>'
     title = escape(f"{label}: {message}" if label else message)
     k = float(scale)
+    body = f'<g clip-path="url(#c{uid})">{bg}{shine}<g font-family="{font}" font-size="{size}">{content}{motion}</g>{frame}</g>'
+    if custom_radius is not None:
+        body = f'<g clip-path="url(#r{uid})">{body}</g>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * k:g}" height="{h * k:g}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">'
-            f'<title>{title}</title><style>{css}</style><defs>{defs}</defs><g clip-path="url(#c{uid})">{bg}{shine}'
-            f'<g class="a{uid}" font-family="{font}" font-size="{size}">{content}</g></g></svg>')
+            f'<title>{title}</title><defs>{defs}</defs>{body}</svg>')
 
 def stack(q):
     """Many presets in one image, wrapped into rows of `cols`."""
