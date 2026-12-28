@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sigilry: build your own badges</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2440;--paper:#eef1f7;--blue:#2f49d1;--sun:#ffc93c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:24px 16px}h1{font-size:clamp(2.4rem,8vw,4.5rem);margin:0;font-weight:800;line-height:1}
+#mat{background:var(--blue) linear-gradient(#ffffff22 1px,transparent 1px) 0 0/24px 24px;border-radius:4px 40px 4px 4px;min-height:180px;display:grid;place-items:center;padding:20px;margin:20px 0}
+#preview{max-width:100%;transform:scale(2)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+label{display:grid;font-size:.85rem}input,select,textarea,button{font:inherit;padding:8px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);width:100%}
+button{background:var(--sun);cursor:pointer;width:auto}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#gallery{display:flex;flex-wrap:wrap;gap:8px}#gallery button{background:none;border:0;padding:4px}h2{margin:32px 0 8px;text-transform:capitalize}
+</style>
+<main>
+<h1>sigilry</h1><p>Pick a badge, change anything, copy the link.</p>
+<div id="mat"><img id="preview" alt="Badge preview"></div>
+<div class="fields" id="fields"></div>
+<p><label>Markdown<textarea id="code" rows="2" readonly></textarea></label></p>
+<button id="copy">Copy Markdown</button> <button id="reset">Reset</button>
+<div id="all"><h2>Ready-made badges</h2><input id="search" placeholder="Search badges" aria-label="Search badges"><div id="gallery"></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const TEXT = ["preset","label","message","color","labelColor","textColor","gradient","progress","scale","radius","repo","user"];
+let inputs = {};
+const url = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return `${location.origin}/api/badge?${p}`; };
+function update() { $("preview").src = url(); $("code").value = `![badge](${url()})`; }
+function field(name, options) {
+  const label = document.createElement("label"), input = document.createElement(options ? "select" : "input");
+  if (options) for (const o of ["", ...options]) input.add(new Option(o || "default", o));
+  input.oninput = update; label.append(name, input); $("fields").append(label); inputs[name] = input;
+}
+fetch("/api/badge?list=1").then(r => r.json()).then(c => {
+  TEXT.forEach(n => field(n));
+  field("style", c.styles); field("theme", c.themes); field("icon", ["none", ...c.icons]); field("anim", c.animations); field("github", c.github);
+  for (const id of Object.keys(c.presets)) {
+    const b = document.createElement("button"), img = new Image();
+    img.src = `/api/badge?preset=${id}`; img.alt = id; img.loading = "lazy"; b.dataset.id = id; b.append(img);
+    b.onclick = () => { Object.values(inputs).forEach(e => e.value = ""); inputs.preset.value = id; update(); scrollTo({top: 0}); };
+    $("gallery").append(b);
+  }
+  inputs.label.value = "made by"; inputs.message.value = "you"; update();
+}).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });
+$("search").oninput = e => { for (const b of $("gallery").children) b.hidden = !b.dataset.id.includes(e.target.value.toLowerCase()); };
+$("reset").onclick = () => { Object.values(inputs).forEach(e => e.value = ""); update(); };
+$("copy").onclick = () => navigator.clipboard.writeText($("code").value).then(() => $("copy").textContent = "Copied", () => $("code").select());
+</script>
+</html>
