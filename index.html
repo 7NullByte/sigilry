@@ -12,40 +12,67 @@ main{max-width:980px;margin:auto;padding:24px 16px}h1{font-size:clamp(2.4rem,8vw
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 label{display:grid;font-size:.85rem}input,select,textarea,button{font:inherit;padding:8px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);width:100%}
 button{background:var(--sun);cursor:pointer;width:auto}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#gallery{display:flex;flex-wrap:wrap;gap:8px}#gallery button{background:none;border:0;padding:4px}h2{margin:32px 0 8px;text-transform:capitalize}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}nav button[aria-pressed=true]{background:var(--blue);color:#fff}#styles button{background:none;border:2px solid transparent}#styles button[aria-pressed=true]{border-color:var(--blue)}.row{display:flex;flex-wrap:wrap;gap:8px}#tray{display:block;max-width:100%;margin:8px 0}#gallery{display:flex;flex-wrap:wrap;gap:8px}#gallery button{background:none;border:0;padding:4px}h2{margin:32px 0 8px;text-transform:capitalize}
 </style>
 <main>
 <h1>sigilry</h1><p>Pick a badge, change anything, copy the link.</p>
 <div id="mat"><img id="preview" alt="Badge preview"></div>
+<nav id="styles" aria-label="Style"></nav>
 <div class="fields" id="fields"></div>
 <p><label>Markdown<textarea id="code" rows="2" readonly></textarea></label></p>
-<button id="copy">Copy Markdown</button> <button id="reset">Reset</button>
-<div id="all"><h2>Ready-made badges</h2><input id="search" placeholder="Search badges" aria-label="Search badges"><div id="gallery"></div></div>
+<div class="row"><select id="format" aria-label="Code format" style="width:auto"><option>Markdown</option><option>HTML</option><option>URL</option></select><button id="copy">Copy code</button><button id="random">Surprise me</button><button id="add">Add to my stack</button><button id="reset">Reset</button></div>
+<section id="stackbox" hidden><h2>My stack</h2><img id="tray" alt="Your badge stack"><div class="row"><button id="copystack">Copy stack code</button><button id="clear">Clear stack</button></div></section>
+<div id="all"><h2>Ready-made badges</h2><input id="search" placeholder="Search badges" aria-label="Search badges"><nav id="cats" aria-label="Category"></nav><div id="gallery"></div></div>
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const TEXT = ["preset","label","message","color","labelColor","textColor","gradient","progress","scale","radius","repo","user"];
-let inputs = {};
-const url = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return `${location.origin}/api/badge?${p}`; };
-function update() { $("preview").src = url(); $("code").value = `![badge](${url()})`; }
+const TEXT = ["preset","label","message","mono","color","labelColor","textColor","gradient","progress","level","rating","until","scale","radius","repo","user"];
+let inputs = {}, catalog, category = "all", picked = [];
+const link = params => `${location.origin}/api/badge?${params}`;
+const params = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return p; };
+const snippet = u => ({ Markdown: `![badge](${u})`, HTML: `<img src="${u.replaceAll("&", "&amp;")}" alt="badge">`, URL: u })[$("format").value];
+const stackUrl = () => { const p = new URLSearchParams({ stack: picked.join(",") }); for (const k of ["style", "theme", "anim"]) if (inputs[k].value) p.set(k, inputs[k].value); return link(p); };
+function update() {
+  $("preview").src = link(params()); $("code").value = snippet(link(params()));
+  for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "flat"));
+  $("stackbox").hidden = !picked.length; if (picked.length) $("tray").src = stackUrl();
+  history.replaceState(null, "", "#" + params());
+}
 function field(name, options) {
   const label = document.createElement("label"), input = document.createElement(options ? "select" : "input");
   if (options) for (const o of ["", ...options]) input.add(new Option(o || "default", o));
   input.oninput = update; label.append(name, input); $("fields").append(label); inputs[name] = input;
 }
+function button(parent, content, onclick) { const b = document.createElement("button"); b.type = "button"; b.append(content); b.onclick = onclick; $(parent).append(b); return b; }
+function picture(query, alt) { const i = new Image(); i.loading = "lazy"; i.alt = alt; i.src = link(query); return i; }
+function filter() { const q = $("search").value.toLowerCase(); for (const b of $("gallery").children) b.hidden = !(b.dataset.text.includes(q) && (category === "all" || b.dataset.cat === category)); }
+const clearFields = () => Object.values(inputs).forEach(e => e.value = "");
+const choose = id => { const style = inputs.style.value; clearFields(); inputs.preset.value = id; inputs.style.value = style; update(); };
 fetch("/api/badge?list=1").then(r => r.json()).then(c => {
-  TEXT.forEach(n => field(n));
-  field("style", c.styles); field("theme", c.themes); field("icon", ["none", ...c.icons]); field("anim", c.animations); field("github", c.github);
-  for (const id of Object.keys(c.presets)) {
-    const b = document.createElement("button"), img = new Image();
-    img.src = `/api/badge?preset=${id}`; img.alt = id; img.loading = "lazy"; b.dataset.id = id; b.append(img);
-    b.onclick = () => { Object.values(inputs).forEach(e => e.value = ""); inputs.preset.value = id; update(); scrollTo({top: 0}); };
-    $("gallery").append(b);
+  catalog = c; TEXT.forEach(n => field(n));
+  field("style", c.styles); field("theme", c.themes); field("icon", ["none", "mono", "sigil", ...c.icons]); field("anim", c.animations); field("github", c.github);
+  for (const style of c.styles) button("styles", picture(`label=style&message=${style}&style=${style}`, style), () => { inputs.style.value = style; update(); }).dataset.style = style;
+  for (const [id, p] of Object.entries(c.presets)) {
+    const b = button("gallery", picture(`preset=${id}`, p.message), () => { choose(id); scrollTo({ top: 0 }); });
+    b.dataset.cat = p.category; b.dataset.text = `${id} ${p.message}`.toLowerCase();
   }
-  inputs.label.value = "made by"; inputs.message.value = "you"; update();
+  for (const name of ["all", ...new Set(Object.values(c.presets).map(p => p.category))]) {
+    const b = button("cats", name, () => { category = name; for (const o of $("cats").children) o.setAttribute("aria-pressed", o === b); filter(); });
+    b.setAttribute("aria-pressed", name === "all");
+  }
+  const saved = new URLSearchParams(location.hash.slice(1));
+  if ([...saved].length) for (const [k, v] of saved) { if (inputs[k]) inputs[k].value = v; }
+  else { inputs.label.value = "made by"; inputs.message.value = "you"; inputs.style.value = "sigil"; }
+  update();
 }).catch(() => { $("code").value = "Could not load the catalog. Reload the page."; });
-$("search").oninput = e => { for (const b of $("gallery").children) b.hidden = !b.dataset.id.includes(e.target.value.toLowerCase()); };
-$("reset").onclick = () => { Object.values(inputs).forEach(e => e.value = ""); update(); };
-$("copy").onclick = () => navigator.clipboard.writeText($("code").value).then(() => $("copy").textContent = "Copied", () => $("code").select());
+const copy = (id, text) => { const b = $(id), old = b.textContent; navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1500); }, () => { $("code").value = text; $("code").select(); }); };
+$("search").oninput = filter;
+$("format").onchange = update;
+$("copy").onclick = () => copy("copy", $("code").value);
+$("copystack").onclick = () => copy("copystack", snippet(stackUrl()));
+$("add").onclick = () => { const id = inputs.preset.value; if (catalog.presets[id] && picked.length < 30 && !picked.includes(id)) { picked.push(id); update(); } else $("search").focus(); };
+$("clear").onclick = () => { picked = []; update(); };
+$("random").onclick = () => { const any = a => a[Math.floor(Math.random() * a.length)]; choose(any(Object.keys(catalog.presets))); inputs.style.value = any(catalog.styles); inputs.anim.value = any(catalog.animations); update(); };
+$("reset").onclick = () => { clearFields(); update(); };
 </script>
 </html>

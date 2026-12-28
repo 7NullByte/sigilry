@@ -1,109 +1,299 @@
 # All badges
 
-Replace `YOUR-APP` with your Vercel domain.
+Copy a link into any README.
 
 ## Languages
 
 | Badge | Link |
 |---|---|
-| ![python](docs/python.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=python` |
-| ![javascript](docs/javascript.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=javascript` |
-| ![typescript](docs/typescript.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=typescript` |
-| ![rust](docs/rust.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=rust` |
-| ![go](docs/go.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=go` |
-| ![java](docs/java.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=java` |
-| ![kotlin](docs/kotlin.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=kotlin` |
-| ![swift](docs/swift.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=swift` |
-| ![c](docs/c.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=c` |
-| ![cpp](docs/cpp.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=cpp` |
-| ![csharp](docs/csharp.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=csharp` |
-| ![php](docs/php.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=php` |
-| ![ruby](docs/ruby.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=ruby` |
-| ![lua](docs/lua.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=lua` |
-| ![dart](docs/dart.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=dart` |
-| ![elixir](docs/elixir.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=elixir` |
-| ![haskell](docs/haskell.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=haskell` |
-| ![shell](docs/shell.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=shell` |
-| ![html](docs/html.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=html` |
-| ![css](docs/css.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=css` |
+| ![python](docs/python.svg) | `https://sigilry.vercel.app/api/badge?preset=python` |
+| ![javascript](docs/javascript.svg) | `https://sigilry.vercel.app/api/badge?preset=javascript` |
+| ![typescript](docs/typescript.svg) | `https://sigilry.vercel.app/api/badge?preset=typescript` |
+| ![rust](docs/rust.svg) | `https://sigilry.vercel.app/api/badge?preset=rust` |
+| ![go](docs/go.svg) | `https://sigilry.vercel.app/api/badge?preset=go` |
+| ![java](docs/java.svg) | `https://sigilry.vercel.app/api/badge?preset=java` |
+| ![kotlin](docs/kotlin.svg) | `https://sigilry.vercel.app/api/badge?preset=kotlin` |
+| ![swift](docs/swift.svg) | `https://sigilry.vercel.app/api/badge?preset=swift` |
+| ![c](docs/c.svg) | `https://sigilry.vercel.app/api/badge?preset=c` |
+| ![cpp](docs/cpp.svg) | `https://sigilry.vercel.app/api/badge?preset=cpp` |
+| ![csharp](docs/csharp.svg) | `https://sigilry.vercel.app/api/badge?preset=csharp` |
+| ![php](docs/php.svg) | `https://sigilry.vercel.app/api/badge?preset=php` |
+| ![ruby](docs/ruby.svg) | `https://sigilry.vercel.app/api/badge?preset=ruby` |
+| ![lua](docs/lua.svg) | `https://sigilry.vercel.app/api/badge?preset=lua` |
+| ![dart](docs/dart.svg) | `https://sigilry.vercel.app/api/badge?preset=dart` |
+| ![elixir](docs/elixir.svg) | `https://sigilry.vercel.app/api/badge?preset=elixir` |
+| ![haskell](docs/haskell.svg) | `https://sigilry.vercel.app/api/badge?preset=haskell` |
+| ![shell](docs/shell.svg) | `https://sigilry.vercel.app/api/badge?preset=shell` |
+| ![html](docs/html.svg) | `https://sigilry.vercel.app/api/badge?preset=html` |
+| ![css](docs/css.svg) | `https://sigilry.vercel.app/api/badge?preset=css` |
 
 ## Frameworks
 
 | Badge | Link |
 |---|---|
-| ![react](docs/react.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=react` |
-| ![vue](docs/vue.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=vue` |
-| ![svelte](docs/svelte.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=svelte` |
-| ![angular](docs/angular.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=angular` |
-| ![nextjs](docs/nextjs.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=nextjs` |
-| ![node](docs/node.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=node` |
-| ![django](docs/django.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=django` |
-| ![flask](docs/flask.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=flask` |
-| ![fastapi](docs/fastapi.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=fastapi` |
-| ![rails](docs/rails.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=rails` |
-| ![laravel](docs/laravel.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=laravel` |
-| ![spring](docs/spring.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=spring` |
-| ![tailwind](docs/tailwind.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=tailwind` |
-| ![godot](docs/godot.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=godot` |
-| ![unity](docs/unity.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=unity` |
-| ![flutter](docs/flutter.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=flutter` |
+| ![react](docs/react.svg) | `https://sigilry.vercel.app/api/badge?preset=react` |
+| ![vue](docs/vue.svg) | `https://sigilry.vercel.app/api/badge?preset=vue` |
+| ![svelte](docs/svelte.svg) | `https://sigilry.vercel.app/api/badge?preset=svelte` |
+| ![angular](docs/angular.svg) | `https://sigilry.vercel.app/api/badge?preset=angular` |
+| ![nextjs](docs/nextjs.svg) | `https://sigilry.vercel.app/api/badge?preset=nextjs` |
+| ![node](docs/node.svg) | `https://sigilry.vercel.app/api/badge?preset=node` |
+| ![django](docs/django.svg) | `https://sigilry.vercel.app/api/badge?preset=django` |
+| ![flask](docs/flask.svg) | `https://sigilry.vercel.app/api/badge?preset=flask` |
+| ![fastapi](docs/fastapi.svg) | `https://sigilry.vercel.app/api/badge?preset=fastapi` |
+| ![rails](docs/rails.svg) | `https://sigilry.vercel.app/api/badge?preset=rails` |
+| ![laravel](docs/laravel.svg) | `https://sigilry.vercel.app/api/badge?preset=laravel` |
+| ![spring](docs/spring.svg) | `https://sigilry.vercel.app/api/badge?preset=spring` |
+| ![tailwind](docs/tailwind.svg) | `https://sigilry.vercel.app/api/badge?preset=tailwind` |
+| ![godot](docs/godot.svg) | `https://sigilry.vercel.app/api/badge?preset=godot` |
+| ![unity](docs/unity.svg) | `https://sigilry.vercel.app/api/badge?preset=unity` |
+| ![flutter](docs/flutter.svg) | `https://sigilry.vercel.app/api/badge?preset=flutter` |
 
 ## Tools
 
 | Badge | Link |
 |---|---|
-| ![git](docs/git.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=git` |
-| ![docker](docs/docker.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=docker` |
-| ![kubernetes](docs/kubernetes.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=kubernetes` |
-| ![linux](docs/linux.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=linux` |
-| ![vercel](docs/vercel.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=vercel` |
-| ![postgres](docs/postgres.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=postgres` |
-| ![mysql](docs/mysql.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=mysql` |
-| ![redis](docs/redis.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=redis` |
-| ![mongodb](docs/mongodb.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=mongodb` |
-| ![sqlite](docs/sqlite.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=sqlite` |
-| ![nginx](docs/nginx.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=nginx` |
-| ![actions](docs/actions.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=actions` |
-| ![vscode](docs/vscode.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=vscode` |
-| ![neovim](docs/neovim.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=neovim` |
+| ![git](docs/git.svg) | `https://sigilry.vercel.app/api/badge?preset=git` |
+| ![docker](docs/docker.svg) | `https://sigilry.vercel.app/api/badge?preset=docker` |
+| ![kubernetes](docs/kubernetes.svg) | `https://sigilry.vercel.app/api/badge?preset=kubernetes` |
+| ![linux](docs/linux.svg) | `https://sigilry.vercel.app/api/badge?preset=linux` |
+| ![vercel](docs/vercel.svg) | `https://sigilry.vercel.app/api/badge?preset=vercel` |
+| ![postgres](docs/postgres.svg) | `https://sigilry.vercel.app/api/badge?preset=postgres` |
+| ![mysql](docs/mysql.svg) | `https://sigilry.vercel.app/api/badge?preset=mysql` |
+| ![redis](docs/redis.svg) | `https://sigilry.vercel.app/api/badge?preset=redis` |
+| ![mongodb](docs/mongodb.svg) | `https://sigilry.vercel.app/api/badge?preset=mongodb` |
+| ![sqlite](docs/sqlite.svg) | `https://sigilry.vercel.app/api/badge?preset=sqlite` |
+| ![nginx](docs/nginx.svg) | `https://sigilry.vercel.app/api/badge?preset=nginx` |
+| ![actions](docs/actions.svg) | `https://sigilry.vercel.app/api/badge?preset=actions` |
+| ![vscode](docs/vscode.svg) | `https://sigilry.vercel.app/api/badge?preset=vscode` |
+| ![neovim](docs/neovim.svg) | `https://sigilry.vercel.app/api/badge?preset=neovim` |
 
 ## Status
 
 | Badge | Link |
 |---|---|
-| ![active](docs/active.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=active` |
-| ![maintained](docs/maintained.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=maintained` |
-| ![wip](docs/wip.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=wip` |
-| ![beta](docs/beta.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=beta` |
-| ![alpha](docs/alpha.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=alpha` |
-| ![stable](docs/stable.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=stable` |
-| ![experimental](docs/experimental.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=experimental` |
-| ![deprecated](docs/deprecated.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=deprecated` |
-| ![archived](docs/archived.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=archived` |
-| ![paused](docs/paused.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=paused` |
+| ![active](docs/active.svg) | `https://sigilry.vercel.app/api/badge?preset=active` |
+| ![maintained](docs/maintained.svg) | `https://sigilry.vercel.app/api/badge?preset=maintained` |
+| ![wip](docs/wip.svg) | `https://sigilry.vercel.app/api/badge?preset=wip` |
+| ![beta](docs/beta.svg) | `https://sigilry.vercel.app/api/badge?preset=beta` |
+| ![alpha](docs/alpha.svg) | `https://sigilry.vercel.app/api/badge?preset=alpha` |
+| ![stable](docs/stable.svg) | `https://sigilry.vercel.app/api/badge?preset=stable` |
+| ![experimental](docs/experimental.svg) | `https://sigilry.vercel.app/api/badge?preset=experimental` |
+| ![deprecated](docs/deprecated.svg) | `https://sigilry.vercel.app/api/badge?preset=deprecated` |
+| ![archived](docs/archived.svg) | `https://sigilry.vercel.app/api/badge?preset=archived` |
+| ![paused](docs/paused.svg) | `https://sigilry.vercel.app/api/badge?preset=paused` |
 
 ## Community
 
 | Badge | Link |
 |---|---|
-| ![prs](docs/prs.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=prs` |
-| ![contributors](docs/contributors.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=contributors` |
-| ![opensource](docs/opensource.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=opensource` |
-| ![firstissue](docs/firstissue.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=firstissue` |
-| ![help](docs/help.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=help` |
-| ![sponsor](docs/sponsor.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=sponsor` |
-| ![star](docs/star.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=star` |
-| ![docs](docs/docs.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=docs` |
+| ![prs](docs/prs.svg) | `https://sigilry.vercel.app/api/badge?preset=prs` |
+| ![contributors](docs/contributors.svg) | `https://sigilry.vercel.app/api/badge?preset=contributors` |
+| ![opensource](docs/opensource.svg) | `https://sigilry.vercel.app/api/badge?preset=opensource` |
+| ![firstissue](docs/firstissue.svg) | `https://sigilry.vercel.app/api/badge?preset=firstissue` |
+| ![help](docs/help.svg) | `https://sigilry.vercel.app/api/badge?preset=help` |
+| ![sponsor](docs/sponsor.svg) | `https://sigilry.vercel.app/api/badge?preset=sponsor` |
+| ![star](docs/star.svg) | `https://sigilry.vercel.app/api/badge?preset=star` |
+| ![docs](docs/docs.svg) | `https://sigilry.vercel.app/api/badge?preset=docs` |
 
 ## Fun
 
 | Badge | Link |
 |---|---|
-| ![love](docs/love.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=love` |
-| ![coffee](docs/coffee.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=coffee` |
-| ![night](docs/night.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=night` |
-| ![cats](docs/cats.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=cats` |
-| ![magic](docs/magic.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=magic` |
-| ![nobugs](docs/nobugs.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=nobugs` |
-| ![works](docs/works.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=works` |
-| ![ship](docs/ship.svg) | `https://YOUR-APP.vercel.app/api/badge?preset=ship` |
+| ![love](docs/love.svg) | `https://sigilry.vercel.app/api/badge?preset=love` |
+| ![coffee](docs/coffee.svg) | `https://sigilry.vercel.app/api/badge?preset=coffee` |
+| ![night](docs/night.svg) | `https://sigilry.vercel.app/api/badge?preset=night` |
+| ![cats](docs/cats.svg) | `https://sigilry.vercel.app/api/badge?preset=cats` |
+| ![magic](docs/magic.svg) | `https://sigilry.vercel.app/api/badge?preset=magic` |
+| ![nobugs](docs/nobugs.svg) | `https://sigilry.vercel.app/api/badge?preset=nobugs` |
+| ![works](docs/works.svg) | `https://sigilry.vercel.app/api/badge?preset=works` |
+| ![ship](docs/ship.svg) | `https://sigilry.vercel.app/api/badge?preset=ship` |
+
+## Languages
+
+| Badge | Link |
+|---|---|
+| ![assembly](docs/assembly.svg) | `https://sigilry.vercel.app/api/badge?preset=assembly` |
+| ![bash](docs/bash.svg) | `https://sigilry.vercel.app/api/badge?preset=bash` |
+| ![clojure](docs/clojure.svg) | `https://sigilry.vercel.app/api/badge?preset=clojure` |
+| ![cobol](docs/cobol.svg) | `https://sigilry.vercel.app/api/badge?preset=cobol` |
+| ![crystal](docs/crystal.svg) | `https://sigilry.vercel.app/api/badge?preset=crystal` |
+| ![d](docs/d.svg) | `https://sigilry.vercel.app/api/badge?preset=d` |
+| ![erlang](docs/erlang.svg) | `https://sigilry.vercel.app/api/badge?preset=erlang` |
+| ![fsharp](docs/fsharp.svg) | `https://sigilry.vercel.app/api/badge?preset=fsharp` |
+| ![fortran](docs/fortran.svg) | `https://sigilry.vercel.app/api/badge?preset=fortran` |
+| ![gdscript](docs/gdscript.svg) | `https://sigilry.vercel.app/api/badge?preset=gdscript` |
+| ![groovy](docs/groovy.svg) | `https://sigilry.vercel.app/api/badge?preset=groovy` |
+| ![julia](docs/julia.svg) | `https://sigilry.vercel.app/api/badge?preset=julia` |
+| ![matlab](docs/matlab.svg) | `https://sigilry.vercel.app/api/badge?preset=matlab` |
+| ![nim](docs/nim.svg) | `https://sigilry.vercel.app/api/badge?preset=nim` |
+| ![objectivec](docs/objectivec.svg) | `https://sigilry.vercel.app/api/badge?preset=objectivec` |
+| ![ocaml](docs/ocaml.svg) | `https://sigilry.vercel.app/api/badge?preset=ocaml` |
+| ![pascal](docs/pascal.svg) | `https://sigilry.vercel.app/api/badge?preset=pascal` |
+| ![perl](docs/perl.svg) | `https://sigilry.vercel.app/api/badge?preset=perl` |
+| ![powershell](docs/powershell.svg) | `https://sigilry.vercel.app/api/badge?preset=powershell` |
+| ![prolog](docs/prolog.svg) | `https://sigilry.vercel.app/api/badge?preset=prolog` |
+| ![r](docs/r.svg) | `https://sigilry.vercel.app/api/badge?preset=r` |
+| ![scala](docs/scala.svg) | `https://sigilry.vercel.app/api/badge?preset=scala` |
+| ![solidity](docs/solidity.svg) | `https://sigilry.vercel.app/api/badge?preset=solidity` |
+| ![sql](docs/sql.svg) | `https://sigilry.vercel.app/api/badge?preset=sql` |
+| ![vhdl](docs/vhdl.svg) | `https://sigilry.vercel.app/api/badge?preset=vhdl` |
+| ![verilog](docs/verilog.svg) | `https://sigilry.vercel.app/api/badge?preset=verilog` |
+| ![zig](docs/zig.svg) | `https://sigilry.vercel.app/api/badge?preset=zig` |
+| ![v](docs/v.svg) | `https://sigilry.vercel.app/api/badge?preset=v` |
+| ![mojo](docs/mojo.svg) | `https://sigilry.vercel.app/api/badge?preset=mojo` |
+| ![gleam](docs/gleam.svg) | `https://sigilry.vercel.app/api/badge?preset=gleam` |
+| ![wasm](docs/wasm.svg) | `https://sigilry.vercel.app/api/badge?preset=wasm` |
+| ![scss](docs/scss.svg) | `https://sigilry.vercel.app/api/badge?preset=scss` |
+| ![markdown](docs/markdown.svg) | `https://sigilry.vercel.app/api/badge?preset=markdown` |
+| ![latex](docs/latex.svg) | `https://sigilry.vercel.app/api/badge?preset=latex` |
+| ![lisp](docs/lisp.svg) | `https://sigilry.vercel.app/api/badge?preset=lisp` |
+| ![ada](docs/ada.svg) | `https://sigilry.vercel.app/api/badge?preset=ada` |
+| ![apex](docs/apex.svg) | `https://sigilry.vercel.app/api/badge?preset=apex` |
+| ![brainfuck](docs/brainfuck.svg) | `https://sigilry.vercel.app/api/badge?preset=brainfuck` |
+| ![elm](docs/elm.svg) | `https://sigilry.vercel.app/api/badge?preset=elm` |
+
+## Frameworks
+
+| Badge | Link |
+|---|---|
+| ![nuxt](docs/nuxt.svg) | `https://sigilry.vercel.app/api/badge?preset=nuxt` |
+| ![astro](docs/astro.svg) | `https://sigilry.vercel.app/api/badge?preset=astro` |
+| ![remix](docs/remix.svg) | `https://sigilry.vercel.app/api/badge?preset=remix` |
+| ![solid](docs/solid.svg) | `https://sigilry.vercel.app/api/badge?preset=solid` |
+| ![express](docs/express.svg) | `https://sigilry.vercel.app/api/badge?preset=express` |
+| ![nestjs](docs/nestjs.svg) | `https://sigilry.vercel.app/api/badge?preset=nestjs` |
+| ![deno](docs/deno.svg) | `https://sigilry.vercel.app/api/badge?preset=deno` |
+| ![bun](docs/bun.svg) | `https://sigilry.vercel.app/api/badge?preset=bun` |
+| ![dotnet](docs/dotnet.svg) | `https://sigilry.vercel.app/api/badge?preset=dotnet` |
+| ![electron](docs/electron.svg) | `https://sigilry.vercel.app/api/badge?preset=electron` |
+| ![tauri](docs/tauri.svg) | `https://sigilry.vercel.app/api/badge?preset=tauri` |
+| ![reactnative](docs/reactnative.svg) | `https://sigilry.vercel.app/api/badge?preset=reactnative` |
+| ![qt](docs/qt.svg) | `https://sigilry.vercel.app/api/badge?preset=qt` |
+| ![bootstrap](docs/bootstrap.svg) | `https://sigilry.vercel.app/api/badge?preset=bootstrap` |
+| ![jquery](docs/jquery.svg) | `https://sigilry.vercel.app/api/badge?preset=jquery` |
+| ![threejs](docs/threejs.svg) | `https://sigilry.vercel.app/api/badge?preset=threejs` |
+| ![phoenix](docs/phoenix.svg) | `https://sigilry.vercel.app/api/badge?preset=phoenix` |
+| ![gin](docs/gin.svg) | `https://sigilry.vercel.app/api/badge?preset=gin` |
+| ![actix](docs/actix.svg) | `https://sigilry.vercel.app/api/badge?preset=actix` |
+| ![unreal](docs/unreal.svg) | `https://sigilry.vercel.app/api/badge?preset=unreal` |
+| ![bevy](docs/bevy.svg) | `https://sigilry.vercel.app/api/badge?preset=bevy` |
+| ![pygame](docs/pygame.svg) | `https://sigilry.vercel.app/api/badge?preset=pygame` |
+
+## Ai
+
+| Badge | Link |
+|---|---|
+| ![pytorch](docs/pytorch.svg) | `https://sigilry.vercel.app/api/badge?preset=pytorch` |
+| ![tensorflow](docs/tensorflow.svg) | `https://sigilry.vercel.app/api/badge?preset=tensorflow` |
+| ![keras](docs/keras.svg) | `https://sigilry.vercel.app/api/badge?preset=keras` |
+| ![sklearn](docs/sklearn.svg) | `https://sigilry.vercel.app/api/badge?preset=sklearn` |
+| ![numpy](docs/numpy.svg) | `https://sigilry.vercel.app/api/badge?preset=numpy` |
+| ![pandas](docs/pandas.svg) | `https://sigilry.vercel.app/api/badge?preset=pandas` |
+| ![jupyter](docs/jupyter.svg) | `https://sigilry.vercel.app/api/badge?preset=jupyter` |
+| ![opencv](docs/opencv.svg) | `https://sigilry.vercel.app/api/badge?preset=opencv` |
+| ![huggingface](docs/huggingface.svg) | `https://sigilry.vercel.app/api/badge?preset=huggingface` |
+| ![langchain](docs/langchain.svg) | `https://sigilry.vercel.app/api/badge?preset=langchain` |
+| ![ollama](docs/ollama.svg) | `https://sigilry.vercel.app/api/badge?preset=ollama` |
+| ![cuda](docs/cuda.svg) | `https://sigilry.vercel.app/api/badge?preset=cuda` |
+
+## Cloud
+
+| Badge | Link |
+|---|---|
+| ![aws](docs/aws.svg) | `https://sigilry.vercel.app/api/badge?preset=aws` |
+| ![azure](docs/azure.svg) | `https://sigilry.vercel.app/api/badge?preset=azure` |
+| ![gcp](docs/gcp.svg) | `https://sigilry.vercel.app/api/badge?preset=gcp` |
+| ![cloudflare](docs/cloudflare.svg) | `https://sigilry.vercel.app/api/badge?preset=cloudflare` |
+| ![netlify](docs/netlify.svg) | `https://sigilry.vercel.app/api/badge?preset=netlify` |
+| ![heroku](docs/heroku.svg) | `https://sigilry.vercel.app/api/badge?preset=heroku` |
+| ![digitalocean](docs/digitalocean.svg) | `https://sigilry.vercel.app/api/badge?preset=digitalocean` |
+| ![firebase](docs/firebase.svg) | `https://sigilry.vercel.app/api/badge?preset=firebase` |
+| ![supabase](docs/supabase.svg) | `https://sigilry.vercel.app/api/badge?preset=supabase` |
+| ![railway](docs/railway.svg) | `https://sigilry.vercel.app/api/badge?preset=railway` |
+| ![render](docs/render.svg) | `https://sigilry.vercel.app/api/badge?preset=render` |
+| ![fly](docs/fly.svg) | `https://sigilry.vercel.app/api/badge?preset=fly` |
+
+## Os
+
+| Badge | Link |
+|---|---|
+| ![windows](docs/windows.svg) | `https://sigilry.vercel.app/api/badge?preset=windows` |
+| ![macos](docs/macos.svg) | `https://sigilry.vercel.app/api/badge?preset=macos` |
+| ![ubuntu](docs/ubuntu.svg) | `https://sigilry.vercel.app/api/badge?preset=ubuntu` |
+| ![debian](docs/debian.svg) | `https://sigilry.vercel.app/api/badge?preset=debian` |
+| ![arch](docs/arch.svg) | `https://sigilry.vercel.app/api/badge?preset=arch` |
+| ![fedora](docs/fedora.svg) | `https://sigilry.vercel.app/api/badge?preset=fedora` |
+| ![kali](docs/kali.svg) | `https://sigilry.vercel.app/api/badge?preset=kali` |
+| ![nixos](docs/nixos.svg) | `https://sigilry.vercel.app/api/badge?preset=nixos` |
+| ![android](docs/android.svg) | `https://sigilry.vercel.app/api/badge?preset=android` |
+| ![ios](docs/ios.svg) | `https://sigilry.vercel.app/api/badge?preset=ios` |
+| ![raspberrypi](docs/raspberrypi.svg) | `https://sigilry.vercel.app/api/badge?preset=raspberrypi` |
+| ![freebsd](docs/freebsd.svg) | `https://sigilry.vercel.app/api/badge?preset=freebsd` |
+
+## Devops
+
+| Badge | Link |
+|---|---|
+| ![terraform](docs/terraform.svg) | `https://sigilry.vercel.app/api/badge?preset=terraform` |
+| ![ansible](docs/ansible.svg) | `https://sigilry.vercel.app/api/badge?preset=ansible` |
+| ![jenkins](docs/jenkins.svg) | `https://sigilry.vercel.app/api/badge?preset=jenkins` |
+| ![grafana](docs/grafana.svg) | `https://sigilry.vercel.app/api/badge?preset=grafana` |
+| ![prometheus](docs/prometheus.svg) | `https://sigilry.vercel.app/api/badge?preset=prometheus` |
+| ![gitlabci](docs/gitlabci.svg) | `https://sigilry.vercel.app/api/badge?preset=gitlabci` |
+| ![helm](docs/helm.svg) | `https://sigilry.vercel.app/api/badge?preset=helm` |
+| ![bash-cli](docs/bash-cli.svg) | `https://sigilry.vercel.app/api/badge?preset=bash-cli` |
+| ![graphql](docs/graphql.svg) | `https://sigilry.vercel.app/api/badge?preset=graphql` |
+| ![kafka](docs/kafka.svg) | `https://sigilry.vercel.app/api/badge?preset=kafka` |
+| ![rabbitmq](docs/rabbitmq.svg) | `https://sigilry.vercel.app/api/badge?preset=rabbitmq` |
+| ![elasticsearch](docs/elasticsearch.svg) | `https://sigilry.vercel.app/api/badge?preset=elasticsearch` |
+
+## Social
+
+| Badge | Link |
+|---|---|
+| ![github](docs/github.svg) | `https://sigilry.vercel.app/api/badge?preset=github` |
+| ![gitlab](docs/gitlab.svg) | `https://sigilry.vercel.app/api/badge?preset=gitlab` |
+| ![discord](docs/discord.svg) | `https://sigilry.vercel.app/api/badge?preset=discord` |
+| ![youtube](docs/youtube.svg) | `https://sigilry.vercel.app/api/badge?preset=youtube` |
+| ![twitch](docs/twitch.svg) | `https://sigilry.vercel.app/api/badge?preset=twitch` |
+| ![reddit](docs/reddit.svg) | `https://sigilry.vercel.app/api/badge?preset=reddit` |
+| ![linkedin](docs/linkedin.svg) | `https://sigilry.vercel.app/api/badge?preset=linkedin` |
+| ![mastodon](docs/mastodon.svg) | `https://sigilry.vercel.app/api/badge?preset=mastodon` |
+| ![bluesky](docs/bluesky.svg) | `https://sigilry.vercel.app/api/badge?preset=bluesky` |
+| ![telegram](docs/telegram.svg) | `https://sigilry.vercel.app/api/badge?preset=telegram` |
+| ![email](docs/email.svg) | `https://sigilry.vercel.app/api/badge?preset=email` |
+| ![website](docs/website.svg) | `https://sigilry.vercel.app/api/badge?preset=website` |
+
+## Roles
+
+| Badge | Link |
+|---|---|
+| ![frontend](docs/frontend.svg) | `https://sigilry.vercel.app/api/badge?preset=frontend` |
+| ![backend](docs/backend.svg) | `https://sigilry.vercel.app/api/badge?preset=backend` |
+| ![fullstack](docs/fullstack.svg) | `https://sigilry.vercel.app/api/badge?preset=fullstack` |
+| ![gamedev](docs/gamedev.svg) | `https://sigilry.vercel.app/api/badge?preset=gamedev` |
+| ![devops-role](docs/devops-role.svg) | `https://sigilry.vercel.app/api/badge?preset=devops-role` |
+| ![security](docs/security.svg) | `https://sigilry.vercel.app/api/badge?preset=security` |
+| ![data](docs/data.svg) | `https://sigilry.vercel.app/api/badge?preset=data` |
+| ![student](docs/student.svg) | `https://sigilry.vercel.app/api/badge?preset=student` |
+| ![maintainer](docs/maintainer.svg) | `https://sigilry.vercel.app/api/badge?preset=maintainer` |
+| ![mobile](docs/mobile.svg) | `https://sigilry.vercel.app/api/badge?preset=mobile` |
+
+## Projects
+
+| Badge | Link |
+|---|---|
+| ![game](docs/game.svg) | `https://sigilry.vercel.app/api/badge?preset=game` |
+| ![cli](docs/cli.svg) | `https://sigilry.vercel.app/api/badge?preset=cli` |
+| ![library](docs/library.svg) | `https://sigilry.vercel.app/api/badge?preset=library` |
+| ![api](docs/api.svg) | `https://sigilry.vercel.app/api/badge?preset=api` |
+| ![bot](docs/bot.svg) | `https://sigilry.vercel.app/api/badge?preset=bot` |
+| ![website-project](docs/website-project.svg) | `https://sigilry.vercel.app/api/badge?preset=website-project` |
+| ![plugin](docs/plugin.svg) | `https://sigilry.vercel.app/api/badge?preset=plugin` |
+| ![template](docs/template.svg) | `https://sigilry.vercel.app/api/badge?preset=template` |
+| ![hackathon](docs/hackathon.svg) | `https://sigilry.vercel.app/api/badge?preset=hackathon` |
+| ![learning](docs/learning.svg) | `https://sigilry.vercel.app/api/badge?preset=learning` |
+| ![privacy](docs/privacy.svg) | `https://sigilry.vercel.app/api/badge?preset=privacy` |
+| ![nodeps](docs/nodeps.svg) | `https://sigilry.vercel.app/api/badge?preset=nodeps` |
+| ![selfhosted](docs/selfhosted.svg) | `https://sigilry.vercel.app/api/badge?preset=selfhosted` |
+| ![offline](docs/offline.svg) | `https://sigilry.vercel.app/api/badge?preset=offline` |

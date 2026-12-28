@@ -33,3 +33,14 @@ class BadgeTests(unittest.TestCase):
     def test_repo_path_cannot_escape(self):
         with self.assertRaises(ValueError):
             respond("github=stars&repo=a/..")
+
+    def test_stack_and_new_types(self):
+        for style in STYLES:
+            svg = respond(f"stack=python,rust,aws&cols=2&style={style}")[1]
+            ET.fromstring(svg)
+            self.assertIn('id="c2"', svg)
+        for query in ("level=3", "rating=5", "until=2030-01-01", "icon=sigil&anim=flow"):
+            ET.fromstring(respond(query)[1])
+        for query in ("level=9", "until=soon", "stack=nope"):
+            with self.assertRaises(ValueError):
+                respond(query)

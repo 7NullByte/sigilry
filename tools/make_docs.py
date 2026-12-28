@@ -9,13 +9,13 @@ from forge.render import badge
 def save(name, q):
     (ROOT / "docs" / f"{name}.svg").write_text(badge(q), encoding="utf-8", newline="\n")
 
-lines, current = ["# All badges", "", "Replace `YOUR-APP` with your Vercel domain."], None
+lines, current = ["# All badges", "", "Copy a link into any README."], None
 for key, preset in PRESETS.items():
     save(key, {"preset": key})
     if preset["category"] != current:
         current = preset["category"]
         lines += ["", f"## {current.title()}", "", "| Badge | Link |", "|---|---|"]
-    lines.append(f"| ![{key}](docs/{key}.svg) | `https://YOUR-APP.vercel.app/api/badge?preset={key}` |")
+    lines.append(f"| ![{key}](docs/{key}.svg) | `https://sigilry.vercel.app/api/badge?preset={key}` |")
 for style in STYLES:
     save("style-" + style, {"label": "style", "message": style, "style": style, "icon": "star"})
 for theme in THEMES:
