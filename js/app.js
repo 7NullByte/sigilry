@@ -4,13 +4,13 @@ const GROUPS = {
   fields: ["label","message","icon"],
   hidden: ["preset"],
   extra: ["mono","progress","level","rating","until"],
-  shape: ["iconStyle","style","theme","anim","speed"],
+  shape: ["width","height","iconStyle","style","theme","anim","speed"],
   colors: ["color","labelColor","textColor","labelTextColor","iconColor","gradient","labelGradient","border"],
   look: ["font","bold","case","pad","radius","borderWidth","scale"],
   live: ["github","repo","user"] };
 const COLORS = GROUPS.colors;
-const NUMBERS = { speed: [.25,4,.25], progress: [0,100,1], level: [1,5,1], rating: [1,5,1], pad: [0,24,1], radius: [0,18,1], borderWidth: [0,4,.5], scale: [.5,4,.25] };
-const PERSONAL = ["iconStyle","style","theme","anim","speed",...COLORS,...GROUPS.look];
+const NUMBERS = { width: [8,1200,1], height: [8,1200,1], speed: [.25,4,.25], progress: [0,100,1], level: [1,5,1], rating: [1,5,1], pad: [0,24,1], radius: [0,18,1], borderWidth: [0,4,.5], scale: [.5,4,.25] };
+const PERSONAL = ["width","height","iconStyle","style","theme","anim","speed",...COLORS,...GROUPS.look];
 let view = "", inputs = {}, catalog, category = "all", picked = [];
 const link = params => `${location.origin}/api/badge?${params}`;
 const params = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return p; };
@@ -52,7 +52,7 @@ $("pick").oninput = picks;
 $("more").onclick = () => { allStyles = !allStyles; $("more").textContent = allStyles ? "Show fewer styles" : "Show all styles"; thumbs(); };
 function update() {
   clearTimeout(timer); timer = setTimeout(thumbs, 250);
-  $("preview").src = link(params()); $("code").value = snippet(link(params()));
+  $("preview").src = link(params()); $("preview").classList.toggle("sized", !!(inputs.width.value || inputs.height.value)); $("code").value = snippet(link(params()));
   for (const b of $("styles").children) b.setAttribute("aria-pressed", b.dataset.style === (inputs.style.value || "sigil"));
   $("add").disabled = !catalog.presets[inputs.preset.value]; $("add").title = "Pick a ready-made badge first"; drawStack();
 }

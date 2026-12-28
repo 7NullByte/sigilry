@@ -90,3 +90,4 @@ h2 b { display: inline-grid; place-items: center; width: 28px; height: 28px; bor
 #parade { gap: 14px; padding: 4px 0; }
 #parade img { width: 56px; height: 56px; }
 .controls { order: -1; }
+#preview.sized { height: auto; max-height: 360px; }

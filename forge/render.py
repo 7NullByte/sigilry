@@ -105,7 +105,7 @@ def number(q, key, default, low, high):
     value = q.get(key)
     if value in (None, ""):
         return default
-    if not re.fullmatch(r"\d{1,2}(\.\d{1,2})?", str(value)) or not low <= float(value) <= high:
+    if not re.fullmatch(r"\d{1,4}(\.\d{1,2})?", str(value)) or not low <= float(value) <= high:
         raise ValueError(f"{key} is {low} to {high}")
     return float(value)
 
@@ -369,7 +369,11 @@ def badge(q, uid=""):
     body = f'<g clip-path="url(#c{uid})">{bg}{shine}<g font-family="{font}" font-size="{size}">{content}{motion}</g>{frame}</g>'
     if custom_radius is not None:
         body = f'<g clip-path="url(#r{uid})">{body}</g>'
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * k:g}" height="{h * k:g}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">'
+    # exact pixels win over scale; one side alone keeps the proportions
+    wide, tall = (number(q, n, 0, 8, 1200) if q.get(n) else 0 for n in ("width", "height"))
+    out_w = wide or (tall * w / h if tall else w * k)
+    out_h = tall or (wide * h / w if wide else h * k)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{round(out_w, 2):g}" height="{round(out_h, 2):g}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">'
             f'<title>{title}</title><defs>{defs}</defs>{body}</svg>')
 
 def stack(q):

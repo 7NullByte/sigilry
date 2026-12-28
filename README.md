@@ -110,6 +110,7 @@ Official logos come with ready-made badges. Without one, a symbol is picked from
 
 | Name | Value |
 |---|---|
+| `width`, `height` | size in pixels, 8 to 1200; give one to keep the proportions |
 | `iconStyle` | pixel (default), smooth: how the icon looks inside any badge |
 | `preset` | id from BADGES.md |
 | `label`, `message` | your text (40 and 60 characters) |
