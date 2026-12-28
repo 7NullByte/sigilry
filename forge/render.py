@@ -91,7 +91,7 @@ def emblem(kind, q, x, y, size, fill):
         logo = LOGOS[q["preset"]]
         href = logo["svg" if is_smooth(q) else "pix"]
         tile = (f'<rect x="{x - 2:g}" y="{y - 2:g}" width="{size + 4}" height="{size + 4}" rx="3" fill="#f4f5fa"/>'
-                if logo["dark"] and q.get("style") not in ICON_STYLES else "")
+                if logo["dark"] and q.get("style") not in ICON_STYLES and q.get("background") != "none" else "")
         return f'{tile}<image href="{href}" x="{x:g}" y="{y:g}" width="{size}" height="{size}"/>'
     if kind != "sigil":
         return pixels(ICONS[kind], 8, x, y, size / 8, size / 8, fill)
@@ -323,7 +323,14 @@ def badge(q, uid=""):
     if style == "pixel":
         bg += "".join(f'<rect x="{x}" y="{h - 4}" width="{n}" height="4" opacity=".25"/>' for x, n in ((0, w),))
 
-    icon_color = color(q["iconColor"], "") if q.get("iconColor") else left_text
+    clear = choose(q, "background", ("default", "none"), "default") == "none"
+    if clear:
+        # keep only the progress bar; text takes colors that read on light and dark pages
+        bg = (f'<rect x="{lw}" y="{h - 3}" width="{mw * progress / 100:g}" height="3" fill="{right}"/>'
+              if progress is not None else "")
+        left_text = color(q["labelTextColor"], "") if q.get("labelTextColor") else text_color or "#8b949e"
+        right_text = text_color or right
+    icon_color = color(q["iconColor"], "") if q.get("iconColor") else (right if clear and style in ICON_STYLES else left_text)
 
     def text(x, value, length, fill_color):
         if not value:
@@ -338,7 +345,14 @@ def badge(q, uid=""):
         content = "" if not name else emblem(name, q, 12, 8, 20, icon_color) if name == "sigil" else emblem(name, q, 13, 10, 16, icon_color)
         content += (f'<text x="{lw + 8}" y="14" font-size="9" opacity=".8" fill="{right_text}" textLength="{lt}">{escape(label.upper())}</text>'
                     f'<text x="{lw + 8}" y="29" font-size="14" font-weight="bold" fill="{right_text}" textLength="{mt}">{escape(message)}</text>')
-    if style in ICON_STYLES:
+    if style in ICON_STYLES and clear:  # no tile, so the icon uses the whole image
+        if style == "icon" and name not in ("sigil", "mono", "logo"):
+            rows = custom_rows(q["px"]) if name == "custom" else ICONS[name]
+            n = 8 if name != "custom" else len(rows)
+            content = smooth(rows, n, 0, 0, 32 / n, icon_color)
+        else:
+            content = emblem(name, q, 0, 0, 32, icon_color)
+    elif style in ICON_STYLES:
         if style == "icon" and name not in ("sigil", "mono", "logo"):
             rows = custom_rows(q["px"]) if name == "custom" else ICONS[name]
             n = 8 if name != "custom" else len(rows)
@@ -355,7 +369,7 @@ def badge(q, uid=""):
               "bounce": lambda: loop("transform", "0 0;0 -3;0 0;0 -1;0 0", 1.2, ' type="translate"'),
               "shake": lambda: loop("transform", "0 0;-2 0;2 0;-1 0;0 0", .6, ' type="translate"')}.get(anim, lambda: "")()
     shine = (f'<path d="M-30 0h14l-10 {h}h-14z" fill="#fff" opacity=".4">'
-             f'{loop("transform", f"0 0;{w + 60} 0", 2.4, chr(32) + chr(116) + "ype=" + chr(34) + "translate" + chr(34))}</path>') if anim == "shine" else ""
+             f'{loop("transform", f"0 0;{w + 60} 0", 2.4, chr(32) + chr(116) + "ype=" + chr(34) + "translate" + chr(34))}</path>') if anim == "shine" and not clear else ""
     frame = ""
     if border:
         stroke = color(q.get("border"), "ffffff")

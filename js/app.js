@@ -4,13 +4,13 @@ const GROUPS = {
   fields: ["label","message","icon"],
   hidden: ["preset"],
   extra: ["mono","progress","level","rating","until"],
-  shape: ["width","height","iconStyle","style","theme","anim","speed"],
+  shape: ["width","height","background","iconStyle","style","theme","anim","speed"],
   colors: ["color","labelColor","textColor","labelTextColor","iconColor","gradient","labelGradient","border"],
   look: ["font","bold","case","pad","radius","borderWidth","scale"],
   live: ["github","repo","user"] };
 const COLORS = GROUPS.colors;
 const NUMBERS = { width: [8,1200,1], height: [8,1200,1], speed: [.25,4,.25], progress: [0,100,1], level: [1,5,1], rating: [1,5,1], pad: [0,24,1], radius: [0,18,1], borderWidth: [0,4,.5], scale: [.5,4,.25] };
-const PERSONAL = ["width","height","iconStyle","style","theme","anim","speed",...COLORS,...GROUPS.look];
+const PERSONAL = ["width","height","background","iconStyle","style","theme","anim","speed",...COLORS,...GROUPS.look];
 let view = "", inputs = {}, catalog, category = "all", picked = [];
 const link = params => `${location.origin}/api/badge?${params}`;
 const params = () => { const p = new URLSearchParams(); for (const [k, e] of Object.entries(inputs)) if (e.value) p.set(k, e.value); return p; };
@@ -132,7 +132,7 @@ const clearFields = () => { Object.values(inputs).forEach(e => e.value = ""); dr
 const choose = id => { const keep = [...PERSONAL, "px"].map(k => [k, inputs[k].value]); clearFields(); for (const [k, v] of keep) inputs[k].value = v; drawGrid(inputs.px.value); inputs.preset.value = id; update(); };
 fetch("/api/badge?list=1").then(r => r.json()).then(c => {
   catalog = c;
-  const options = { iconStyle: ["pixel", "smooth"], style: c.styles, theme: c.themes, icon: ["none", "mono", "sigil", "logo", ...c.icons], anim: c.animations, github: c.github, font: c.fonts, bold: ["1"], case: ["upper", "lower"] };
+  const options = { background: ["none"], iconStyle: ["pixel", "smooth"], style: c.styles, theme: c.themes, icon: ["none", "mono", "sigil", "logo", ...c.icons], anim: c.animations, github: c.github, font: c.fonts, bold: ["1"], case: ["upper", "lower"] };
   for (const [group, names] of Object.entries(GROUPS)) for (const name of names) field(group, name, options[name]);
   inputs.px = document.createElement("input"); drawGrid();
   for (const style of c.styles) {
