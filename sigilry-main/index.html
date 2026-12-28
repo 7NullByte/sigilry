@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigilry: build your own badges</title>
+<meta name="description" content="Make README badges with pixel icons, animations and your own colors. Copy a link, paste it, done.">
+<link rel="icon" href="docs/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="docs/logo.svg" alt="" width="32" height="32">Sigilry</a>
+  <nav><a href="#bench">Builder</a> <a href="#all">All badges</a> <a href="#how">How to use</a></nav>
+</header>
+<main>
+  <h1>Badges for your README, drawn your way.</h1>
+  <p class="lead">Pick one, change anything you like, copy the line. No account, nothing to download.</p>
+
+  <p class="row"><a class="cta" href="#all">Pick a ready-made badge</a> <a href="#bench">or build your own</a></p>
+  <div id="parade" aria-hidden="true"></div>
+
+  <div id="bench">
+    <section class="stage">
+      <div id="mat" class="dark"><img id="preview" alt="Badge preview"></div>
+      <div class="row">
+        <span>Preview on</span>
+        <button type="button" data-mat="dark" aria-pressed="true">dark</button>
+        <button type="button" data-mat="light" aria-pressed="false">light</button>
+      </div>
+      <label>Your code<textarea id="code" rows="3" readonly></textarea></label>
+      <label>Where should a click go? (optional)<input id="target" type="url" placeholder="https://github.com/you/project"></label>
+      <div class="row">
+        <select id="format" aria-label="Code format"><option>Markdown</option><option>HTML</option><option>URL</option></select>
+        <button type="button" id="copy" class="primary">Copy code</button>
+        <button type="button" id="add">Add to stack</button>
+        <button type="button" id="share">Copy page link</button>
+      </div>
+      <div class="row"><button type="button" id="svg">Download SVG</button><button type="button" id="png">Download PNG</button></div>
+      <div id="stackbox" hidden>
+        <h2>Your stack</h2>
+        <img id="tray" alt="Your badge stack">
+        <div id="chips" class="row"></div>
+        <div class="row"><button type="button" id="copystack">Copy stack code</button><button type="button" id="clear">Clear stack</button></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" role="group" aria-label="Settings">
+        <button type="button" data-tab="t-text" aria-pressed="true">Content</button>
+        <button type="button" data-tab="t-shape" aria-pressed="false">Style</button>
+        <button type="button" data-tab="t-color" aria-pressed="false">Colors</button>
+        <button type="button" data-tab="t-look" aria-pressed="false">Type and size</button>
+        <button type="button" data-tab="t-icon" aria-pressed="false">Draw icon</button>
+        <button type="button" data-tab="t-live" aria-pressed="false">GitHub</button>
+      </div>
+      <div id="t-text"><div class="fields" id="fields"></div></div>
+      <div id="t-shape" hidden><div id="styles" class="row" aria-label="Style"></div><div class="fields" id="shape"></div></div>
+      <div id="t-color" hidden><div class="fields" id="colors"></div></div>
+      <div id="t-look" hidden><div class="fields" id="look"></div></div>
+      <div id="t-icon" hidden>
+        <div id="grid" role="group" aria-label="Pixel icon editor"></div>
+        <div class="row"><select id="size" aria-label="Grid size"><option value="8">8 × 8</option><option value="16">16 × 16</option></select><button type="button" id="invert">Invert</button><button type="button" id="erase">Remove my icon</button></div>
+        <label>Or turn a picture into pixels<input type="file" id="upload" accept="image/*"></label>
+      </div>
+      <div id="t-live" hidden><p>Choose a number, then type a repo (owner/name) or a user.</p><div class="fields" id="live"></div></div>
+      <div class="row end"><button type="button" id="random">Surprise me</button><button type="button" id="reset">Start over</button></div>
+    </section>
+  </div>
+
+  <section id="all">
+    <h2>Ready-made badges</h2>
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search badges">
+    <div class="row" role="group" aria-label="Show as"><span>Show as</span><button type="button" data-view="" aria-pressed="true">Full badge</button><button type="button" data-view="icon" aria-pressed="false">Icon</button><button type="button" data-view="icon-pixel" aria-pressed="false">Pixel icon</button><button type="button" id="copyshown">Copy all shown</button></div>
+    <div id="cats" class="row" aria-label="Category"></div>
+    <p id="count" aria-live="polite"></p>
+    <div id="gallery"></div>
+  </section>
+  <section id="how">
+    <h2>How to use</h2>
+    <details open><summary>Put a badge in your README</summary><p>Pick a badge, press Copy code and paste the line into README.md.</p></details>
+    <details><summary>Show only the icon</summary><p>Add <code>&amp;style=icon</code> for smooth edges or <code>&amp;style=icon-pixel</code> for sharp pixels.</p></details>
+    <details><summary>Use your own picture</summary><p>Open Draw icon, then upload an image or draw on the grid. It is saved inside the link.</p></details>
+    <details><summary>Put many badges in one image</summary><p>Choose a ready-made badge, press Add to stack and repeat. A stack holds up to 30.</p></details>
+  </section>
+</main>
+<footer>Sigilry is MIT licensed and runs on plain Python. Logos come from <a href="https://github.com/glincker/thesvg">theSVG</a>; all trademarks belong to their owners.</footer>
+</body>
+</html>
